@@ -1,0 +1,362 @@
+<!-- Kreung LA · Packages + catering estimator (Square Online embed). Built from the kreungla.com site code (Nov 28, 2026).
+     Sends quote requests to the "Kreung LA Catering Inquiry" Google Form. Prices and minimums live in the CONFIG near the bottom. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+.kx{--plum:#2b1b3f;--cream:#fdf2db;--yellow:#f7d63b;--orange:#f4a100;--pink:#c75682;--pink-d:#9a3762;--teal:#2f95a1;--white:#fff;--muted:#5b4d6b;--r-big:28px;--r-card:22px;--f:'Archivo','Helvetica Neue',Arial,sans-serif;
+  background:var(--plum);color:var(--cream);font-family:var(--f);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;padding:clamp(48px,8vw,110px) clamp(18px,3vw,24px)}
+.kx *,.kx *::before,.kx *::after{box-sizing:border-box}
+.kx p{margin:0 0 1em}.kx ul,.kx ol{padding-left:1.2em}.kx button{font:inherit;color:inherit}.kx a{color:inherit;text-underline-offset:3px}
+.kx .wrap{max-width:1200px;margin:0 auto}
+.kx [hidden]{display:none!important}
+.kx .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kx h2{font-family:var(--f);font-stretch:75%;font-weight:850;text-transform:uppercase;line-height:.95;letter-spacing:.025em;color:var(--yellow);-webkit-text-stroke:2px var(--plum);paint-order:stroke fill;text-shadow:4px 4px 0 var(--pink);font-size:clamp(36px,5.4vw,72px);margin:0 0 .4em}
+.kx .lede{font-size:clamp(18px,1.7vw,21px);max-width:52ch;margin-bottom:clamp(28px,4vw,44px)}
+.kx .tiers{display:grid;gap:16px}
+.kx .tier{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--cream);color:var(--plum);border:2.5px solid var(--plum);border-radius:var(--r-card);padding:26px 22px 22px}
+.kx .tier.pop{background:var(--yellow);box-shadow:8px 8px 0 var(--pink)}
+.kx .tier .nm{font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:26px;line-height:1;margin:0}
+.kx .tier .pp{font-stretch:75%;font-weight:900;font-size:56px;line-height:.9;margin:0}
+.kx .tier .pp small{display:inline-block;margin-left:6px;font-stretch:100%;font-weight:700;font-size:15px}
+.kx .tier ul{margin:0;padding-left:1.1em}.kx .tier li{margin-bottom:4px}
+.kx .badge{position:absolute;top:-14px;right:16px;background:var(--pink-d);color:var(--cream);border:2px solid var(--plum);border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.kx .pk-note{margin:22px 0 clamp(36px,5vw,56px);font-weight:600}
+.kx .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;border:2.5px solid var(--plum);background:var(--cream);color:var(--plum);font:700 17px/1.1 var(--f);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.kx .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 currentColor}
+.kx .btn--y{background:var(--yellow)}
+.kx .btn:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.kx .field{display:grid;gap:6px;margin-bottom:16px}
+.kx .field label,.kx .field .lbl{font-weight:700}
+.kx .hint{font-size:14px;color:var(--muted);font-weight:500}
+.kx .field input:not([type=radio]):not([type=checkbox]),.kx .field select,.kx .field textarea{width:100%;min-height:52px;padding:10px 16px;font:500 16px var(--f);color:var(--plum);background:var(--white);border:2px solid var(--plum);border-radius:14px}
+.kx .field textarea{min-height:110px;resize:vertical}
+.kx .field input:focus-visible,.kx .field select:focus-visible,.kx .field textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.kx .est{display:grid;gap:24px;align-items:start}
+.kx .q-main{background:var(--cream);color:var(--plum);border-radius:var(--r-big);padding:clamp(20px,4vw,40px)}
+.kx .q-steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 22px;flex-wrap:wrap}
+.kx .q-steps li{flex:1 1 0;min-width:70px;font-size:13px;font-weight:700;border-top:5px solid rgba(43,27,63,.2);padding-top:6px}
+.kx .q-steps li.on{border-color:var(--pink)}
+.kx .q-step{border:0;padding:0;margin:0 0 8px;min-width:0}
+.kx .q-legend{font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(26px,3vw,34px);line-height:1;margin-bottom:18px;padding:0}
+.kx .row2{display:grid;gap:0 16px}
+.kx .chips{display:flex;flex-wrap:wrap;gap:8px}
+.kx .chips label{position:relative}
+.kx .chips input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.kx .chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid rgba(43,27,63,.35);border-radius:999px;background:var(--white);font-weight:600;font-size:15px}
+.kx .chips input:checked+span{background:var(--plum);color:var(--white);border-color:var(--plum)}
+.kx .chips input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.kx .pk-choices{display:grid;gap:8px}
+.kx .pk-choice{position:relative}
+.kx .pk-choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.kx .pk-choice span{display:block;padding:12px 16px;border:2px solid rgba(43,27,63,.35);border-radius:16px;background:var(--white);font-weight:600}
+.kx .pk-choice small{display:block;font-weight:500;color:var(--muted);font-size:14px}
+.kx .pk-choice input:checked+span{background:var(--yellow);border-color:var(--plum);box-shadow:4px 4px 0 var(--plum)}
+.kx .pk-choice input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.kx .ack__l{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}
+.kx .ack__l input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--plum)}
+.kx .err{color:#a3122a;font-weight:700;font-size:14px}.kx .err:empty{display:none}
+.kx [aria-invalid=true]{border-color:#a3122a!important}
+.kx .q-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.kx .q-fine{font-size:14px;margin:14px 0 0;color:var(--muted)}
+.kx .q-side{background:var(--yellow);color:var(--plum);border:2.5px solid var(--cream);border-radius:var(--r-big);padding:clamp(20px,3vw,32px)}
+.kx .est-h{font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:22px;margin:0 0 6px}
+.kx .est-total{font-stretch:75%;font-weight:900;font-size:clamp(44px,6vw,64px);line-height:1;margin:0}
+.kx .est-pp{font-weight:800;margin:6px 0 14px}
+.kx .est-min{font-weight:800;margin:0}.kx .est-min:empty{display:none}
+.kx .est-warn,.kx .est-note{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.kx .est-warn li{background:var(--cream);border:2px solid var(--plum);border-radius:12px;padding:8px 12px;font-weight:700;font-size:15px}
+.kx .est-note li{background:var(--white);border:2px solid var(--plum);border-left:8px solid var(--orange);border-radius:12px;padding:8px 12px;font-size:15px}
+.kx .est-warn:empty,.kx .est-note:empty{display:none}
+.kx .est-static p{font-weight:800;margin-bottom:6px}.kx .est-static ul{margin:0}
+.kx .est-fine{font-size:14px;margin:12px 0 0}
+.kx .thanks{background:var(--cream);color:var(--plum);border-radius:var(--r-big);padding:clamp(24px,4vw,44px)}
+.kx .thanks h3{font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(28px,3.4vw,40px);line-height:1;margin:0 0 12px}
+@media (min-width:640px){.kx .row2{grid-template-columns:1fr 1fr}.kx .tiers{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.kx .est{grid-template-columns:1.5fr 1fr}.kx .q-side{position:sticky;top:20px}}
+@media (min-width:1200px){.kx .tiers{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.kx .btn,.kx .btn:hover{transition:none;transform:none}}
+</style>
+<section class="kx" id="estimate" aria-labelledby="kx-h">
+ <div class="wrap">
+  <h2 id="kx-h">What are you planning?</h2>
+  <p class="lede">Pick a package, get a ballpark price right away, and send it over. We reply within 24 hours, usually the same day, with a real quote.</p>
+  <div class="tiers">
+    <article class="tier">
+      
+      <h3 class="nm">Bowl Bar</h3>
+      <p class="pp">$16<small>per person</small></p>
+      <ul><li>Stir-fried lemongrass chicken (cha kreung)</li><li>White rice and one side, served build-your-own in trays</li><li>Budget-friendly team lunches</li></ul>
+    </article>
+    <article class="tier">
+      
+      <h3 class="nm">Classic</h3>
+      <p class="pp">$20<small>per person</small></p>
+      <ul><li>Choose 1 protein</li><li>Rice, coconut corn, pickled veggies</li><li>Simple team lunches</li></ul>
+    </article>
+    <article class="tier pop">
+      <span class="badge">Most popular</span>
+      <h3 class="nm">Signature</h3>
+      <p class="pp">$25<small>per person</small></p>
+      <ul><li>Choose 2 proteins</li><li>Rice, coconut corn, pickled veggies</li><li>Office lunches and team events</li></ul>
+    </article>
+    <article class="tier">
+      
+      <h3 class="nm">The Full Experience</h3>
+      <p class="pp">$35<small>per person</small></p>
+      <ul><li>All 4 meats, including short rib</li><li>Coconut lime leaf rice</li><li>Weddings and celebrations</li></ul>
+    </article>
+  </div>
+  <p class="pk-note">Every package includes house sauces. Minimums: $500 for weekday pickup and drop-off (Mon–Fri), $1,000 on weekends, and $2,000 for our grill on-site.</p>
+
+  <div class="est" data-est>
+   <form class="q-main" novalidate>
+    <p class="vh"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <ol class="q-steps" aria-hidden="true" data-steps hidden><li class="on">Your event</li><li>Food and service</li><li>Details</li><li>Contact</li></ol>
+    <p class="vh" aria-live="polite" data-step-announce></p>
+
+    <fieldset class="q-step" data-step="1">
+     <legend class="q-legend">1. Your event</legend>
+     <div class="field"><span class="lbl" id="kx-lbl-type">Type of event</span>
+      <div class="chips" role="radiogroup" aria-labelledby="kx-lbl-type"><label><input type="radio" name="event-type" value="Corporate or office lunch" checked><span>Corporate or office lunch</span></label><label><input type="radio" name="event-type" value="Private celebration"><span>Private celebration</span></label><label><input type="radio" name="event-type" value="Wedding or engagement"><span>Wedding or engagement</span></label><label><input type="radio" name="event-type" value="Community event"><span>Community event</span></label><label><input type="radio" name="event-type" value="Other"><span>Other</span></label></div></div>
+     <div class="row2">
+      <div class="field"><label for="q-date">Event date</label><input id="q-date" name="event-date" type="date" required aria-describedby="q-date-err q-date-hint"><span class="hint" id="q-date-hint">Please book at least 14 days ahead.</span><span class="err" id="q-date-err"></span></div>
+      <div class="field"><label for="q-time">Serving time</label><input id="q-time" name="event-time" type="time"></div>
+     </div>
+     <div class="row2">
+      <div class="field"><label for="q-guests">Number of guests</label><input id="q-guests" name="guests" type="number" inputmode="numeric" min="1" step="1" value="50" required aria-describedby="q-guests-hint q-guests-err"><span class="hint" id="q-guests-hint">We cater for 30 to 300+ guests.</span><span class="err" id="q-guests-err"></span></div>
+      <div class="field"><label for="q-loc">Event location</label><input id="q-loc" name="location" type="text" autocomplete="postal-code" placeholder="City or ZIP" required aria-describedby="q-loc-err"><span class="err" id="q-loc-err"></span></div>
+     </div>
+    </fieldset>
+
+    <fieldset class="q-step" data-step="2">
+     <legend class="q-legend">2. Food and service</legend>
+     <div class="field"><span class="lbl" id="kx-lbl-pkg">Package</span>
+      <div class="pk-choices" role="radiogroup" aria-labelledby="kx-lbl-pkg"><label class="pk-choice"><input type="radio" name="package" value="bowl"><span><b>Bowl Bar</b> $16/person<small>Stir-fried lemongrass chicken (cha kreung). White rice and one side, served build-your-own in trays.</small></span></label><label class="pk-choice"><input type="radio" name="package" value="classic"><span><b>Classic</b> $20/person<small>1 protein. Rice, coconut corn, pickled veggies.</small></span></label><label class="pk-choice"><input type="radio" name="package" value="signature" checked><span><b>Signature</b> $25/person<small>2 proteins. Rice, coconut corn, pickled veggies.</small></span></label><label class="pk-choice"><input type="radio" name="package" value="full"><span><b>The Full Experience</b> $35/person<small>All 4 meats, including short rib. Coconut lime leaf rice.</small></span></label></div></div>
+     <div class="field"><span class="lbl" id="kx-lbl-svc">Service</span>
+      <div class="chips" role="radiogroup" aria-labelledby="kx-lbl-svc"><label><input type="radio" name="service" value="Drop-off" checked><span>Drop-off (delivery from $75)</span></label><label><input type="radio" name="service" value="Pickup"><span>Pickup</span></label><label><input type="radio" name="service" value="On-site grill"><span>On-site grill</span></label></div></div>
+     <div class="field"><span class="lbl" id="kx-lbl-drinks">Add drinks? <span class="hint">(bottled water, sodas, sparkling water; priced in your quote)</span></span>
+      <div class="chips" role="radiogroup" aria-labelledby="kx-lbl-drinks"><label><input type="radio" name="drinks" value="Yes"><span>Yes</span></label><label><input type="radio" name="drinks" value="No" checked><span>No</span></label></div></div>
+    </fieldset>
+
+    <fieldset class="q-step" data-step="3">
+     <legend class="q-legend">3. Details</legend>
+     <div class="field"><label for="q-budget">Budget <span class="hint">(optional)</span></label><input id="q-budget" name="budget" type="text" placeholder="e.g. $2,000 or $30 per person"></div>
+     <div class="field"><label for="q-diet">Dietary needs <span class="hint">(optional)</span></label><textarea id="q-diet" name="dietary" rows="3" placeholder="Vegan, allergies, how many of each"></textarea><span class="hint">Some dishes contain fish sauce, oyster sauce (shellfish, gluten), tamari (soy) and sesame oil. Our food contains no dairy or peanuts.</span></div>
+     <div class="field"><label for="q-notes">Anything else? <span class="hint">(optional)</span></label><textarea id="q-notes" name="notes" rows="3" placeholder="Venue details, timing, questions"></textarea></div>
+     <div class="field"><label for="q-heard">How did you hear about us?</label><select id="q-heard" name="heard-about"><option value="">Choose one</option><option value="Google">Google</option><option value="ChatGPT or other AI">ChatGPT or other AI</option><option value="Instagram">Instagram</option><option value="Yelp">Yelp</option><option value="Catering marketplace">Catering marketplace</option><option value="Referral">Referral</option><option value="Saw us at a market">Saw us at a market</option><option value="Other">Other</option></select></div>
+    </fieldset>
+
+    <fieldset class="q-step" data-step="4">
+     <legend class="q-legend">4. Contact</legend>
+     <div class="row2">
+      <div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" type="text" autocomplete="name" required aria-describedby="q-name-err"><span class="err" id="q-name-err"></span></div>
+      <div class="field"><label for="q-company">Company <span class="hint">(optional)</span></label><input id="q-company" name="company" type="text" autocomplete="organization"></div>
+     </div>
+     <div class="row2">
+      <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" required aria-describedby="q-email-err"><span class="err" id="q-email-err"></span></div>
+      <div class="field"><label for="q-phone">Phone <span class="hint">(optional)</span></label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
+     </div>
+     <div class="field"><label class="ack__l"><input id="q-ack" name="acknowledge" type="checkbox" value="Yes" required aria-describedby="q-ack-err"> <span>I understand the minimums and fees, and I'd like a catering estimate.</span></label><span class="err" id="q-ack-err"></span></div>
+    </fieldset>
+
+    <div class="q-nav">
+     <button class="btn q-back" type="button" data-back hidden>Back</button>
+     <button class="btn btn--y" type="button" data-next hidden>Next</button>
+     <button class="btn btn--y" type="submit" data-submit>Send my quote request</button>
+    </div>
+    <p class="q-fine">Sending this doesn't book anything. We reply within 24 hours, usually the same day. Questions? Text us at (562) 726-5072 or email kreungkitchen@gmail.com.</p>
+   </form>
+
+   <div role="region" class="q-side" aria-labelledby="kx-est-h">
+    <h3 id="kx-est-h" class="est-h">Your estimate</h3>
+    <div data-live hidden>
+     <p class="est-total" aria-live="polite" data-total>$0</p>
+     <p class="est-pp" data-pp></p>
+     <p class="est-min" data-min></p>
+     <ul class="est-warn" data-warn aria-live="polite"></ul>
+     <ul class="est-note" data-notes aria-live="polite"></ul>
+    </div>
+    <div class="est-static" data-static>
+     <p>How we price it:</p>
+     <ul>
+      <li>Food: guests × package price ($16, $20, $25 and $35 per person).</li>
+      <li>Minimums: $500 for weekday pickup and drop-off (Mon–Fri), $1,000 on weekends, and $2,000 for our grill on-site.</li>
+      <li>A production fee applies to drop-off orders for 100+ guests and to on-site grilling.</li>
+      <li>Delivery (from $75), any production fee and sales tax are added to your quote.</li>
+     </ul>
+    </div>
+    <p class="est-fine">Food only. Delivery (from $75), any production fee and sales tax are added to your quote.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<script>
+(function () {
+  /* ===== CONFIG (prices, minimums, fees) ===== */
+  var CFG = {"prices":{"bowl":16,"classic":20,"signature":25,"full":35},"names":{"bowl":"Bowl Bar","classic":"Classic","signature":"Signature","full":"The Full Experience"},"delivery":75,"feeDropPct":10,"feeDropMin":100,"feeOnsitePct":20,"feeOnsiteMin":400,"minDrop":500,"minWeekend":1000,"minOnsite":2000,"lead":14};
+  /* ===== Google Form ("Kreung LA Catering Inquiry") — option text must match the form exactly ===== */
+  var GF = {"GFORM":{"id":"1FAIpQLSeHSil9cXpe-TvxOH_OJbCXX1cH-Sx1Xpabsf-4pwL_RiIB3A","name":"entry.1280498238","phone":"entry.6480798","company":"entry.194476868","eventType":"entry.1103371400","date":"entry.86404607","time":"entry.1023886092","loc":"entry.78404453","guests":"entry.365016961","budget":"entry.2137323648","service":"entry.358431795","diet":"entry.1099203105","serve":"entry.1343057339","details":"entry.116745854","notes":"entry.2095112026","source":"entry.454830839","ack":"entry.852977527"},"GFORM_URL":"https://docs.google.com/forms/d/e/1FAIpQLSeHSil9cXpe-TvxOH_OJbCXX1cH-Sx1Xpabsf-4pwL_RiIB3A/formResponse","EVENT_TYPE":{"Corporate or office lunch":"Corporate / Office Lunch","Private celebration":"Private Celebration","Wedding or engagement":"Wedding / Engagement","Community event":"Community Event","Other":"Other"},"SERVICE_TEXT":{"Pickup":"Pickup — $1,000 food & beverage minimum; production fee applies for 100+ guests","Drop-off":"Drop-off — $1,000 food & beverage minimum + delivery starting at $75; production fee applies for 100+ guests","On-site grill":"On-site cooking + staffed service — $2,000 food & beverage minimum + 20% production fee ($400 minimum)"},"SOURCE":{"Google":"Google / Yelp","Yelp":"Google / Yelp","Instagram":"Instagram","Referral":"Friend / Referral","Saw us at a market":"Farmers Market","ChatGPT or other AI":"ChatGPT or other AI","Catering marketplace":"Catering marketplace","Other":"Other"},"ACK_TEXT":"I understand the applicable minimums and fees and would like to receive a catering estimate."};
+  var guestRange = (g        ) => (g <= 50 ? '30-50' : g <= 99 ? '51-99' : g <= 199 ? '100-199' : g <= 299 ? '200-299' : '300+');
+  var budgetFor = (t        ) => (t <= 2500 ? '$1,000-$2,500' : t <= 5000 ? '$2,501-$5,000' : t <= 7500 ? '$5,001-$7,500' : t <= 10000 ? '$7,501-$10,000' : '$10,001+');
+  var dietChoices = (text        ) => {
+  const t = text.toLowerCase().trim();
+  if (!t || /^(none|no|n\/a|na)\.?$/.test(t)) return ['None'];
+  const out           = [];
+  if (/vegan/.test(t)) out.push('Vegan');
+  if (/vegetarian/.test(t)) out.push('Vegetarian');
+  if (/gluten/.test(t)) out.push('Gluten-Free');
+  if (/pescatarian/.test(t)) out.push('Pescatarian');
+  const rest = t.replace(/vegan|vegetarian|gluten[- ]?free|gluten|pescatarian|[\s\d,.;&/()]|and|people|guests?/g, '');
+  if (rest.length > 0 || !out.length) out.push('Other');
+  return out;
+};
+  var time12 = (v        ) => {
+  const m = /^(\d{1,2}):(\d{2})/.exec(v || '');
+  if (!m) return v || '';
+  const h = +m[1];
+  return `${((h + 11) % 12) + 1}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`;
+};
+  var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var root = document.querySelector('.kx [data-est]');
+  if (!root) return;
+  var form = root.querySelector('form');
+  var $ = function (s) { return root.querySelector(s); };
+  var val = function (name) { var el = form.querySelector('[name="' + name + '"]:checked') || form.querySelector('[name="' + name + '"]'); return el ? el.value : ''; };
+  var topPath = 'kreungla.com';
+  try { topPath = window.top.location.pathname || topPath; } catch (e) {}
+  try {
+    var params = new URLSearchParams(window.top.location.search);
+    var t = params.get('type'); if (t) form.querySelectorAll('[name="event-type"]').forEach(function (r) { r.checked = r.value === t; });
+    var pk = params.get('package'); if (pk) form.querySelectorAll('[name="package"]').forEach(function (r) { r.checked = r.value === pk; });
+    var sv = params.get('service'); if (sv) form.querySelectorAll('[name="service"]').forEach(function (r) { r.checked = r.value === sv; });
+  } catch (e) {}
+  
+  var last = { food: 0, delivery: 0, fee: 0, total: 0, pp: 0, guests: 0, warns: [] };
+  $('[data-live]').removeAttribute('hidden');
+  $('[data-static]').hidden = true;
+  function update() {
+    var guests = Math.max(0, parseInt(val('guests'), 10) || 0);
+    var price = CFG.prices[val('package')] || 0;
+    var service = val('service');
+    var food = guests * price;
+    var delivery = service === 'Drop-off' ? CFG.delivery : 0;
+    var fee = 0;
+    if (service === 'Drop-off' && guests >= CFG.feeDropMin) fee = food * CFG.feeDropPct / 100;
+    if (service === 'On-site grill') fee = Math.max(food * CFG.feeOnsitePct / 100, CFG.feeOnsiteMin);
+    var d = val('event-date');
+    var dow = d ? new Date(d + 'T12:00:00').getDay() : -1;
+    var weekend = dow === 0 || dow === 6;
+    var onsite = service === 'On-site grill';
+    var min = onsite ? CFG.minOnsite : weekend ? CFG.minWeekend : CFG.minDrop;
+    var svcName = onsite ? 'on-site grilling' : service === 'Pickup' ? 'pickup' : 'drop-off';
+    var dayName = onsite ? '' : !d ? 'weekday ' : weekend ? 'weekend ' : 'weekday ';
+    $('[data-total]').textContent = money(food);
+    $('[data-pp]').textContent = guests ? 'Food total: ' + guests + ' guests × $' + price : 'Enter your guest count';
+    $('[data-min]').textContent = food >= min ? '✓ Meets the ' + money(min) + ' ' + dayName + svcName + ' minimum' + (!onsite && !d ? ' (' + money(CFG.minWeekend) + ' on weekends)' : '') + '.' : '';
+    var warns = [];
+    if (food < min) {
+      var need = price ? Math.ceil(min / price) : 0;
+      var w = money(min) + ' minimum for ' + dayName + svcName + ". That's about " + need + ' guests on this package, or choose a bigger package.';
+      if (!onsite && weekend) w += ' Our weekday minimum is just ' + money(CFG.minDrop) + '.';
+      if (!onsite && !d) w += ' (' + money(CFG.minWeekend) + ' on weekends.)';
+      warns.push(w);
+    }
+    if (d) {
+      var days = (new Date(d + 'T12:00:00').getTime() - Date.now()) / 86400000;
+      if (days < CFG.lead) warns.push("That's less than " + CFG.lead + " days away. We need 2 weeks' notice, but send it anyway and we'll check.");
+    }
+    $('[data-warn]').innerHTML = warns.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    var notes = [];
+    if (onsite) notes.push('<b>Production fee applies.</b> On-site grilling includes a ' + CFG.feeOnsitePct + '% production fee (starting at $' + CFG.feeOnsiteMin + ') for our grill team, equipment and setup.');
+    else if (service === 'Drop-off' && guests >= CFG.feeDropMin) notes.push('<b>Production fee applies.</b> Drop-off orders for ' + CFG.feeDropMin + '+ guests include a ' + CFG.feeDropPct + '% production fee for the extra staffing and logistics.');
+    $('[data-notes]').innerHTML = notes.map(function (n) { return '<li>' + n + ' It’s a one-time charge, not a gratuity, and it’s itemized on your quote.</li>'; }).join('');
+    last = { food: food, delivery: delivery, fee: fee, total: food, pp: price, guests: guests, warns: warns };
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  update();
+  
+  var steps = [].slice.call(form.querySelectorAll('[data-step]'));
+  var dots = [].slice.call(root.querySelectorAll('[data-steps] li'));
+  var back = $('[data-back]'), next = $('[data-next]'), submit = $('[data-submit]'), announce = $('[data-step-announce]');
+  $('[data-steps]').hidden = false;
+  var cur = 0;
+  function show(i, focus) {
+    cur = i;
+    steps.forEach(function (s, j) { s.hidden = j !== i; });
+    dots.forEach(function (d, j) { d.classList.toggle('on', j <= i); });
+    back.hidden = i === 0; next.hidden = i === steps.length - 1; submit.hidden = i !== steps.length - 1;
+    var lg = steps[i].querySelector('legend');
+    announce.textContent = 'Step ' + (i + 1) + ' of ' + steps.length + ': ' + (lg ? lg.textContent.replace(/^\d\.\s*/, '') : '');
+    if (focus !== false) { var f = steps[i].querySelector('input:not([type=hidden]), select, textarea'); if (f) f.focus(); }
+  }
+  function validate(fs) {
+    var firstBad = null;
+    fs.querySelectorAll('input[required]').forEach(function (el) {
+      var ids = (el.getAttribute('aria-describedby') || '').split(' ');
+      var errId = ids.filter(function (id) { return /-err$/.test(id); })[0];
+      var err = errId ? root.querySelector('#' + errId) : null;
+      var msg = '';
+      if (el.type === 'checkbox') { if (!el.checked) msg = 'Please check this box to send your request.'; }
+      else if (!el.value.trim()) msg = 'Please fill this in.';
+      else if (el.type === 'email' && !el.checkValidity()) msg = 'Please enter a valid email address.';
+      else if (el.type === 'number' && (parseInt(el.value, 10) || 0) < 1) msg = 'Please enter how many guests.';
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (err) err.textContent = msg;
+      if (msg && !firstBad) firstBad = el;
+    });
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  }
+  next.addEventListener('click', function () { if (validate(steps[cur])) show(cur + 1); });
+  back.addEventListener('click', function () { show(cur - 1); });
+  
+  function googlePairs() {
+    var f = new FormData(form);
+    var g = function (k) { return String(f.get(k) || '').trim(); };
+    var pkgId = g('package'), diet = g('dietary');
+    var details = [
+      'Package: ' + (CFG.names[pkgId] || pkgId) + ' ($' + (CFG.prices[pkgId] || 0) + '/person)',
+      'Drinks: ' + (g('drinks') || 'No'),
+      'Exact guest count: ' + last.guests,
+      'Website estimate (food only): ' + money(last.food) + ' (' + last.guests + ' × $' + last.pp + '). Delivery ' + (g('service') === 'Drop-off' ? 'from ' + money(last.delivery) : '$0') + ', production fee ' + (last.fee ? 'about ' + money(last.fee) : 'none') + ', plus tax (added in your quote).',
+      g('budget') && 'Budget (their words): ' + g('budget'),
+      diet && 'Dietary needs (their words): ' + diet,
+      g('heard-about') && 'Heard about us: ' + g('heard-about'),
+      last.warns.length ? 'Notes from the estimator: ' + last.warns.join(' ') : '',
+      'Sent from: kreungla.com ' + topPath,
+    ].filter(Boolean).join('\n');
+    var ymd = g('event-date').split('-');
+    var F = GF.GFORM;
+    var pairs = [
+      ['emailAddress', g('email')], [F.name, g('name')], [F.phone, g('phone') || 'Not given'], [F.company, g('company')],
+      [F.eventType, GF.EVENT_TYPE[g('event-type')] || 'Other'],
+      [F.date + '_year', ymd[0] || ''], [F.date + '_month', ymd[1] ? String(+ymd[1]) : ''], [F.date + '_day', ymd[2] ? String(+ymd[2]) : ''],
+      [F.time, time12(g('event-time')) || 'Not given'], [F.loc, g('location')], [F.guests, guestRange(last.guests)], [F.budget, budgetFor(last.total)],
+      [F.service, GF.SERVICE_TEXT[g('service')] || g('service')], [F.serve, time12(g('event-time'))], [F.details, details], [F.notes, g('notes')],
+      [F.source, GF.SOURCE[g('heard-about')] || 'Other'], [F.ack, GF.ACK_TEXT],
+    ];
+    dietChoices(diet).forEach(function (v) { pairs.push([F.diet, v]); });
+    return pairs;
+  }
+  var sending = false;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    update();
+    for (var i = 0; i < steps.length; i++) { steps[i].hidden = false; if (!validate(steps[i])) { show(i); validate(steps[i]); return; } }
+    if (sending) return;
+    sending = true; submit.disabled = true; submit.textContent = 'Sending…';
+    var isBot = !!String(new FormData(form).get('website') || '').trim();
+    var done = function () {
+      form.innerHTML = '<div class="thanks" role="status"><h3>Thanks! We got it.</h3><p>We’ll reply within 24 hours, usually the same day, with a real quote. Need us sooner? Text (562) 726-5072.</p></div>';
+      form.classList.remove('q-main');
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    if (isBot) { done(); return; }
+    var body = new URLSearchParams(); googlePairs().forEach(function (p) { body.append(p[0], p[1]); });
+    Promise.race([fetch(GF.GFORM_URL, { method: 'POST', mode: 'no-cors', body: body }).catch(function () {}), new Promise(function (r) { setTimeout(r, 8000); })]).then(done);
+  });
+  show(0, false);
+  
+})();
+</script>
