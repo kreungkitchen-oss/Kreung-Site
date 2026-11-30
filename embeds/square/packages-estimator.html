@@ -1,4 +1,4 @@
-<!-- Kreung LA · Packages + catering estimator (Square Online embed). Built from the kreungla.com site code (Nov 28, 2026).
+<!-- Kreung LA · Packages + catering estimator (Square Online embed). Built from the kreungla.com site code (Nov 28, 2026; rice upgrade and drinks note added Nov 30, 2026).
      Sends quote requests to the "Kreung LA Catering Inquiry" Google Form. Prices and minimums live in the CONFIG near the bottom. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
@@ -106,7 +106,7 @@
       <ul><li>All 4 meats, including short rib</li><li>Coconut lime leaf rice</li><li>Weddings and celebrations</li></ul>
     </article>
   </div>
-  <p class="pk-note">Every package includes house sauces. Minimums: $500 for weekday pickup and drop-off (Mon–Fri), $1,000 on weekends, and $2,000 for our grill on-site.</p>
+  <p class="pk-note">Every package includes house sauces. Upgrade to coconut lime leaf rice for $1.50 per guest (it already comes with The Full Experience). Minimums: $500 for weekday pickup and drop-off (Mon–Fri), $1,000 on weekends, and $2,000 for our grill on-site.</p>
 
   <div class="est" data-est>
    <form class="q-main" novalidate>
@@ -132,9 +132,12 @@
      <legend class="q-legend">2. Food and service</legend>
      <div class="field"><span class="lbl" id="kx-lbl-pkg">Package</span>
       <div class="pk-choices" role="radiogroup" aria-labelledby="kx-lbl-pkg"><label class="pk-choice"><input type="radio" name="package" value="bowl"><span><b>Bowl Bar</b> $16/person<small>Stir-fried lemongrass chicken (cha kreung). White rice and one side, served build-your-own in trays.</small></span></label><label class="pk-choice"><input type="radio" name="package" value="classic"><span><b>Classic</b> $20/person<small>1 protein. Rice, coconut corn, pickled veggies.</small></span></label><label class="pk-choice"><input type="radio" name="package" value="signature" checked><span><b>Signature</b> $25/person<small>2 proteins. Rice, coconut corn, pickled veggies.</small></span></label><label class="pk-choice"><input type="radio" name="package" value="full"><span><b>The Full Experience</b> $35/person<small>All 4 meats, including short rib. Coconut lime leaf rice.</small></span></label></div></div>
+     <div class="field"><span class="lbl" id="kx-lbl-rice">Upgrade to coconut lime leaf rice? <span class="hint">(+$1.50 per guest)</span></span>
+      <div class="chips" role="radiogroup" aria-labelledby="kx-lbl-rice" data-rice-chips><label><input type="radio" name="rice-upgrade" value="Yes"><span>Yes</span></label><label><input type="radio" name="rice-upgrade" value="No" checked><span>No</span></label></div>
+      <span class="hint" data-rice-included hidden>Coconut lime leaf rice already comes with The Full Experience.</span></div>
      <div class="field"><span class="lbl" id="kx-lbl-svc">Service</span>
       <div class="chips" role="radiogroup" aria-labelledby="kx-lbl-svc"><label><input type="radio" name="service" value="Drop-off" checked><span>Drop-off (delivery from $75)</span></label><label><input type="radio" name="service" value="Pickup"><span>Pickup</span></label><label><input type="radio" name="service" value="On-site grill"><span>On-site grill</span></label></div></div>
-     <div class="field"><span class="lbl" id="kx-lbl-drinks">Add drinks? <span class="hint">(bottled water, sodas, sparkling water; priced in your quote)</span></span>
+     <div class="field"><span class="lbl" id="kx-lbl-drinks">Add drinks? <span class="hint">(bottled water, sodas and sparkling water, or a live station with fresh sugar cane juice or lemonade pressed on the spot; priced in your quote)</span></span>
       <div class="chips" role="radiogroup" aria-labelledby="kx-lbl-drinks"><label><input type="radio" name="drinks" value="Yes"><span>Yes</span></label><label><input type="radio" name="drinks" value="No" checked><span>No</span></label></div></div>
     </fieldset>
 
@@ -179,7 +182,7 @@
     <div class="est-static" data-static>
      <p>How we price it:</p>
      <ul>
-      <li>Food: guests × package price ($16, $20, $25 and $35 per person).</li>
+      <li>Food: guests × package price ($16, $20, $25 and $35 per person), plus $1.50 per guest if you upgrade to coconut lime leaf rice.</li>
       <li>Minimums: $500 for weekday pickup and drop-off (Mon–Fri), $1,000 on weekends, and $2,000 for our grill on-site.</li>
       <li>A production fee applies to drop-off orders for 100+ guests and to on-site grilling.</li>
       <li>Delivery (from $75), any production fee and sales tax are added to your quote.</li>
@@ -193,7 +196,7 @@
 <script>
 (function () {
   /* ===== CONFIG (prices, minimums, fees) ===== */
-  var CFG = {"prices":{"bowl":16,"classic":20,"signature":25,"full":35},"names":{"bowl":"Bowl Bar","classic":"Classic","signature":"Signature","full":"The Full Experience"},"delivery":75,"feeDropPct":10,"feeDropMin":100,"feeOnsitePct":20,"feeOnsiteMin":400,"minDrop":500,"minWeekend":1000,"minOnsite":2000,"lead":14};
+  var CFG = {"prices":{"bowl":16,"classic":20,"signature":25,"full":35},"names":{"bowl":"Bowl Bar","classic":"Classic","signature":"Signature","full":"The Full Experience"},"delivery":75,"feeDropPct":10,"feeDropMin":100,"feeOnsitePct":20,"feeOnsiteMin":400,"minDrop":500,"minWeekend":1000,"minOnsite":2000,"lead":14,"rice":1.5,"riceIncluded":["full"]};
   /* ===== Google Form ("Kreung LA Catering Inquiry") — option text must match the form exactly ===== */
   var GF = {"GFORM":{"id":"1FAIpQLSeHSil9cXpe-TvxOH_OJbCXX1cH-Sx1Xpabsf-4pwL_RiIB3A","name":"entry.1280498238","phone":"entry.6480798","company":"entry.194476868","eventType":"entry.1103371400","date":"entry.86404607","time":"entry.1023886092","loc":"entry.78404453","guests":"entry.365016961","budget":"entry.2137323648","service":"entry.358431795","diet":"entry.1099203105","serve":"entry.1343057339","details":"entry.116745854","notes":"entry.2095112026","source":"entry.454830839","ack":"entry.852977527"},"GFORM_URL":"https://docs.google.com/forms/d/e/1FAIpQLSeHSil9cXpe-TvxOH_OJbCXX1cH-Sx1Xpabsf-4pwL_RiIB3A/formResponse","EVENT_TYPE":{"Corporate or office lunch":"Corporate / Office Lunch","Private celebration":"Private Celebration","Wedding or engagement":"Wedding / Engagement","Community event":"Community Event","Other":"Other"},"SERVICE_TEXT":{"Pickup":"Pickup — $1,000 food & beverage minimum; production fee applies for 100+ guests","Drop-off":"Drop-off — $1,000 food & beverage minimum + delivery starting at $75; production fee applies for 100+ guests","On-site grill":"On-site cooking + staffed service — $2,000 food & beverage minimum + 20% production fee ($400 minimum)"},"SOURCE":{"Google":"Google / Yelp","Yelp":"Google / Yelp","Instagram":"Instagram","Referral":"Friend / Referral","Saw us at a market":"Farmers Market","ChatGPT or other AI":"ChatGPT or other AI","Catering marketplace":"Catering marketplace","Other":"Other"},"ACK_TEXT":"I understand the applicable minimums and fees and would like to receive a catering estimate."};
   var guestRange = (g        ) => (g <= 50 ? '30-50' : g <= 99 ? '51-99' : g <= 199 ? '100-199' : g <= 299 ? '200-299' : '300+');
@@ -217,6 +220,7 @@
   return `${((h + 11) % 12) + 1}:${m[2]} ${h < 12 ? 'AM' : 'PM'}`;
 };
   var money = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+  var rate = function (n) { return '$' + (n % 1 === 0 ? n : n.toFixed(2)); };
   var root = document.querySelector('.kx [data-est]');
   if (!root) return;
   var form = root.querySelector('form');
@@ -231,13 +235,21 @@
     var sv = params.get('service'); if (sv) form.querySelectorAll('[name="service"]').forEach(function (r) { r.checked = r.value === sv; });
   } catch (e) {}
   
-  var last = { food: 0, delivery: 0, fee: 0, total: 0, pp: 0, guests: 0, warns: [] };
+  var last = { food: 0, delivery: 0, fee: 0, total: 0, pp: 0, guests: 0, rice: 'No', warns: [] };
+  var riceRadios = form.querySelectorAll('[name="rice-upgrade"]');
   $('[data-live]').removeAttribute('hidden');
   $('[data-static]').hidden = true;
   function update() {
     var guests = Math.max(0, parseInt(val('guests'), 10) || 0);
-    var price = CFG.prices[val('package')] || 0;
+    var pkgId = val('package');
     var service = val('service');
+    // Coconut lime leaf rice upgrade, per guest (Sam, Nov 30 2026). Already in The Full Experience.
+    var riceIncluded = CFG.riceIncluded.indexOf(pkgId) !== -1;
+    riceRadios.forEach(function (r) { r.disabled = riceIncluded; });
+    $('[data-rice-chips]').hidden = riceIncluded;
+    $('[data-rice-included]').hidden = !riceIncluded;
+    var riceOn = !riceIncluded && val('rice-upgrade') === 'Yes';
+    var price = (CFG.prices[pkgId] || 0) + (riceOn ? CFG.rice : 0);
     var food = guests * price;
     var delivery = service === 'Drop-off' ? CFG.delivery : 0;
     var fee = 0;
@@ -251,7 +263,7 @@
     var svcName = onsite ? 'on-site grilling' : service === 'Pickup' ? 'pickup' : 'drop-off';
     var dayName = onsite ? '' : !d ? 'weekday ' : weekend ? 'weekend ' : 'weekday ';
     $('[data-total]').textContent = money(food);
-    $('[data-pp]').textContent = guests ? 'Food total: ' + guests + ' guests × $' + price : 'Enter your guest count';
+    $('[data-pp]').textContent = guests ? 'Food total: ' + guests + ' guests × ' + rate(price) + (riceOn ? ' (with coconut lime leaf rice)' : '') : 'Enter your guest count';
     $('[data-min]').textContent = food >= min ? '✓ Meets the ' + money(min) + ' ' + dayName + svcName + ' minimum' + (!onsite && !d ? ' (' + money(CFG.minWeekend) + ' on weekends)' : '') + '.' : '';
     var warns = [];
     if (food < min) {
@@ -270,7 +282,7 @@
     if (onsite) notes.push('<b>Production fee applies.</b> On-site grilling includes a ' + CFG.feeOnsitePct + '% production fee (starting at $' + CFG.feeOnsiteMin + ') for our grill team, equipment and setup.');
     else if (service === 'Drop-off' && guests >= CFG.feeDropMin) notes.push('<b>Production fee applies.</b> Drop-off orders for ' + CFG.feeDropMin + '+ guests include a ' + CFG.feeDropPct + '% production fee for the extra staffing and logistics.');
     $('[data-notes]').innerHTML = notes.map(function (n) { return '<li>' + n + ' It’s a one-time charge, not a gratuity, and it’s itemized on your quote.</li>'; }).join('');
-    last = { food: food, delivery: delivery, fee: fee, total: food, pp: price, guests: guests, warns: warns };
+    last = { food: food, delivery: delivery, fee: fee, total: food, pp: price, guests: guests, rice: riceIncluded ? 'Included' : riceOn ? 'Yes' : 'No', warns: warns };
   }
   form.addEventListener('input', update);
   form.addEventListener('change', update);
@@ -317,9 +329,10 @@
     var pkgId = g('package'), diet = g('dietary');
     var details = [
       'Package: ' + (CFG.names[pkgId] || pkgId) + ' ($' + (CFG.prices[pkgId] || 0) + '/person)',
+      'Coconut lime leaf rice upgrade: ' + (last.rice === 'Included' ? 'Included in package' : last.rice === 'Yes' ? 'Yes (+' + rate(CFG.rice) + '/person)' : 'No'),
       'Drinks: ' + (g('drinks') || 'No'),
       'Exact guest count: ' + last.guests,
-      'Website estimate (food only): ' + money(last.food) + ' (' + last.guests + ' × $' + last.pp + '). Delivery ' + (g('service') === 'Drop-off' ? 'from ' + money(last.delivery) : '$0') + ', production fee ' + (last.fee ? 'about ' + money(last.fee) : 'none') + ', plus tax (added in your quote).',
+      'Website estimate (food only): ' + money(last.food) + ' (' + last.guests + ' × ' + rate(last.pp) + '). Delivery ' + (g('service') === 'Drop-off' ? 'from ' + money(last.delivery) : '$0') + ', production fee ' + (last.fee ? 'about ' + money(last.fee) : 'none') + ', plus tax (added in your quote).',
       g('budget') && 'Budget (their words): ' + g('budget'),
       diet && 'Dietary needs (their words): ' + diet,
       g('heard-about') && 'Heard about us: ' + g('heard-about'),
