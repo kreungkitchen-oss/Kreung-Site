@@ -184,6 +184,8 @@ export const packages: {
   sides: string;
   bestFor: string;
   popular?: boolean;
+  /** Already comes with coconut lime leaf rice, so the rice upgrade doesn't apply. */
+  includesCocoRice?: boolean;
 }[] = [
   {
     // Sam (2026-11-27): $16 entry option, served build-your-own in trays (no individual bowls).
@@ -218,9 +220,13 @@ export const packages: {
     proteins: 'All 4 meats, including short rib',
     sides: 'Coconut lime leaf rice',
     bestFor: 'Weddings and celebrations',
+    includesCocoRice: true,
   },
 ];
-export const packagesNote = 'Every package includes house sauces.';
+// Sam (2026-11-30): any package can upgrade to coconut lime leaf rice for $1.50 per guest.
+// The Full Experience already includes it. The estimator adds it to the food total.
+export const riceUpgradePerPerson = 1.5;
+export const packagesNote = `Every package includes house sauces. Upgrade to coconut lime leaf rice for ${menuPrice(riceUpgradePerPerson)} per guest (it already comes with The Full Experience).`;
 
 export const cateringMenu = {
   proteins: [
