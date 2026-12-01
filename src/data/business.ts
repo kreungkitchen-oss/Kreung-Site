@@ -44,7 +44,7 @@ export const business = {
  * See docs/DEPLOY.md, Step 7.
  */
 export const siteVerification = {
-  google: '', // TODO(Sam): only if you choose the "HTML tag" method in Search Console
+  google: 'HeURCANsCOOaHrmIJgFUst9C6VOb0eVyChwtapcbums', // Same tag as the old Square site, so Search Console stays verified after the domain switch (2026-12-01)
   bing: '', // optional: only if you verify Bing yourself instead of importing from Google
 };
 
