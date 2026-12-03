@@ -7,7 +7,7 @@ import ProofBar from '../components/ProofBar.astro';
 import Reviews from '../components/Reviews.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { packages, policies, money, marketContext, cateringMenu, minimumsText, packageListText, packagePricesText } from '../data/business';
+import { packages, policies, money, marketContext, cateringMenu, minimumsText, packageListText, packagePricesText, riceUpgradePerPerson, menuPrice } from '../data/business';
 import { article } from '../data/schema';
 import plating from '../assets/photos/food-rice-corn-plating.jpg';
 
@@ -71,7 +71,7 @@ const description = 'What Cambodian BBQ catering costs in LA: $16–35 per perso
     <div class="wrap">
       <div class="head">
         <h2 id="pk-h">1. Pick a package</h2>
-        <p class="lede">The package sets your price per person. Every package includes house sauces.</p>
+        <p class="lede">The package sets your price per person. Every package includes house sauces. Upgrade to coconut lime leaf rice for {menuPrice(riceUpgradePerPerson)} more per guest. It already comes with The Full Experience.</p>
       </div>
       <Packages />
     </div>
@@ -116,7 +116,7 @@ const description = 'What Cambodian BBQ catering costs in LA: $16–35 per perso
       </ul>
 
       <h2 id="ctx-h">How we compare</h2>
-      <p>{marketContext.text} (Source: <a href={marketContext.sourceUrl} rel="noopener">{marketContext.sourceName}</a>.) Our packages run $20 to $33 per person, and every one comes with rice, sides and house sauces.</p>
+      <p>{marketContext.text} (Source: <a href={marketContext.sourceUrl} rel="noopener">{marketContext.sourceName}</a>.) Our packages run ${policies.startingPrice} to ${policies.premiumTop} per person, and every one comes with rice, sides and house sauces.</p>
       <p><a href="/catering-menu">See the full catering menu</a> · <a href="/catering">All catering options</a></p>
     </div>
   </section>

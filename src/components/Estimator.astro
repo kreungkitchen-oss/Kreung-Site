@@ -10,7 +10,7 @@
  *   Google Form field mapping: src/data/googleForm.ts.
  * Pricing rules come from src/data/business.ts.
  */
-import { packages, policies, money, minimumsText, packagePricesText } from '../data/business';
+import { packages, policies, money, minimumsText, packagePricesText, riceUpgradePerPerson, menuPrice } from '../data/business';
 interface Props { defaultType?: string; heading?: string; defaultService?: 'Drop-off' | 'Pickup' | 'On-site grill'; notes?: string }
 const { defaultType = 'Corporate or office lunch', heading = 'Get your estimate', defaultService = 'Drop-off', notes = '' } = Astro.props;
 const eventTypes = ['Corporate or office lunch', 'Private celebration', 'Wedding or engagement', 'Community event', 'Other'];
@@ -18,6 +18,8 @@ const heard = ['Google', 'ChatGPT or other AI', 'Instagram', 'Yelp', 'Catering m
 const cfg = {
   prices: Object.fromEntries(packages.map((p) => [p.id, p.price])),
   names: Object.fromEntries(packages.map((p) => [p.id, p.name])),
+  rice: riceUpgradePerPerson,
+  riceIncluded: packages.filter((p) => p.includesCocoRice).map((p) => p.id),
   delivery: policies.deliveryFrom,
   feeDropPct: policies.productionFeeDropoffPct,
   feeDropMin: policies.productionFeeDropoffThreshold,
@@ -102,6 +104,14 @@ const cfg = {
               ))}
             </div>
           </div>
+          <div class="field" data-rice-field>
+            <span class="lbl" id="lbl-rice">Upgrade to coconut lime leaf rice? <span class="hint">(+{menuPrice(riceUpgradePerPerson)} per guest)</span></span>
+            <div class="chips" role="radiogroup" aria-labelledby="lbl-rice" data-rice-chips>
+              <label><input type="radio" name="rice-upgrade" value="Yes" /><span>Yes</span></label>
+              <label><input type="radio" name="rice-upgrade" value="No" checked /><span>No</span></label>
+            </div>
+            <span class="hint" data-rice-included hidden>Coconut lime leaf rice already comes with The Full Experience.</span>
+          </div>
           <div class="field">
             <span class="lbl" id="lbl-svc">Service</span>
             <div class="chips" role="radiogroup" aria-labelledby="lbl-svc">
@@ -111,7 +121,7 @@ const cfg = {
             </div>
           </div>
           <div class="field">
-            <span class="lbl" id="lbl-drinks">Add drinks? <span class="hint">(bottled water, sodas, sparkling water; priced in your quote)</span></span>
+            <span class="lbl" id="lbl-drinks">Add drinks? <span class="hint">(bottled water, sodas and sparkling water, or a live station with fresh sugar cane juice or lemonade pressed on the spot; priced in your quote)</span></span>
             <div class="chips" role="radiogroup" aria-labelledby="lbl-drinks">
               <label><input type="radio" name="drinks" value="Yes" /><span>Yes</span></label>
               <label><input type="radio" name="drinks" value="No" checked /><span>No</span></label>
@@ -193,7 +203,7 @@ const cfg = {
         <div class="est-static" data-static>
           <p>How we price it:</p>
           <ul>
-            <li>Food: guests × package price ({packagePricesText} per person).</li>
+            <li>Food: guests × package price ({packagePricesText} per person), plus {menuPrice(riceUpgradePerPerson)} per guest if you upgrade to coconut lime leaf rice.</li>
             <li>Minimums: {minimumsText}.</li>
             <li>A production fee applies to drop-off orders for {policies.productionFeeDropoffThreshold}+ guests and to on-site grilling.</li>
             <li>Delivery (from ${policies.deliveryFrom}), any production fee and sales tax are added to your quote.</li>
@@ -208,8 +218,9 @@ const cfg = {
 
 <script>
   import { GFORM, GFORM_URL, EVENT_TYPE, SERVICE_TEXT, SOURCE, ACK_TEXT, guestRange, budgetFor, dietChoices, time12 } from '../data/googleForm';
-  type Cfg = { prices: Record<string, number>; names: Record<string, string>; delivery: number; feeDropPct: number; feeDropMin: number; feeOnsitePct: number; feeOnsiteMin: number; tax: number; minDrop: number; minWeekend: number; minOnsite: number; lead: number };
+  type Cfg = { prices: Record<string, number>; names: Record<string, string>; rice: number; riceIncluded: string[]; delivery: number; feeDropPct: number; feeDropMin: number; feeOnsitePct: number; feeOnsiteMin: number; tax: number; minDrop: number; minWeekend: number; minOnsite: number; lead: number };
   const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+  const rate = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`);
   document.querySelectorAll<HTMLElement>('[data-est]').forEach((root) => {
     const cfg: Cfg = JSON.parse(root.dataset.cfg || '{}');
     const form = root.querySelector('form')!;
@@ -231,13 +242,22 @@ const cfg = {
     }
 
     // Live estimate
-    let last = { food: 0, delivery: 0, fee: 0, tax: 0, total: 0, pp: 0, guests: 0, warns: [] as string[] };
+    let last = { food: 0, delivery: 0, fee: 0, tax: 0, total: 0, pp: 0, guests: 0, rice: 'No', warns: [] as string[] };
+    const riceRadios = [...form.querySelectorAll<HTMLInputElement>('[name="rice-upgrade"]')];
+    const riceIncludedNote = $<HTMLElement>('[data-rice-included]');
     $('[data-live]').removeAttribute('hidden');
     $<HTMLElement>('[data-static]').hidden = true;
     const update = () => {
       const guests = Math.max(0, parseInt(val('guests'), 10) || 0);
-      const price = cfg.prices[val('package')] || 0;
+      const pkgId = val('package');
       const service = val('service');
+      // Sam (2026-11-30): coconut lime leaf rice upgrade, per guest. Already in The Full Experience.
+      const riceIncluded = cfg.riceIncluded.includes(pkgId);
+      riceRadios.forEach((r) => (r.disabled = riceIncluded));
+      $<HTMLElement>('[data-rice-chips]').hidden = riceIncluded;
+      riceIncludedNote.hidden = !riceIncluded;
+      const riceOn = !riceIncluded && val('rice-upgrade') === 'Yes';
+      const price = (cfg.prices[pkgId] || 0) + (riceOn ? cfg.rice : 0);
       // Sam (2026-11-27): the estimate shows food only. Delivery, production fee and tax are explained, not added.
       const food = guests * price;
       const delivery = service === 'Drop-off' ? cfg.delivery : 0;
@@ -255,7 +275,7 @@ const cfg = {
       const svcName = onsite ? 'on-site grilling' : service === 'Pickup' ? 'pickup' : 'drop-off';
       const dayName = onsite ? '' : !d ? 'weekday ' : weekend ? 'weekend ' : 'weekday ';
       $('[data-total]').textContent = money(total);
-      $('[data-pp]').textContent = guests ? `Food total: ${guests} guests × $${price}` : 'Enter your guest count';
+      $('[data-pp]').textContent = guests ? `Food total: ${guests} guests × ${rate(price)}${riceOn ? ' (with coconut lime leaf rice)' : ''}` : 'Enter your guest count';
       $('[data-min]').textContent = food >= min
         ? `✓ Meets the ${money(min)} ${dayName}${svcName} minimum${!onsite && !d ? ` (${money(cfg.minWeekend)} on weekends)` : ''}.`
         : '';
@@ -282,9 +302,9 @@ const cfg = {
       setHidden('estimate-production-fee', money(fee));
       setHidden('estimate-tax', 'added in quote');
       setHidden('estimate-total', money(total) + ' (food only)');
-      setHidden('estimate-per-guest', money(pp));
+      setHidden('estimate-per-guest', rate(pp));
       setHidden('estimate-warnings', warns.join(' '));
-      last = { food, delivery, fee, tax, total, pp, guests, warns };
+      last = { food, delivery, fee, tax, total, pp, guests, rice: riceIncluded ? 'Included' : riceOn ? 'Yes' : 'No', warns };
     };
     form.addEventListener('input', update);
     form.addEventListener('change', update);
@@ -335,9 +355,10 @@ const cfg = {
       const diet = g('dietary');
       const details = [
         `Package: ${cfg.names[pkgId] || pkgId} ($${cfg.prices[pkgId] || 0}/person)`,
+        `Coconut lime leaf rice upgrade: ${last.rice === 'Included' ? 'Included in package' : last.rice === 'Yes' ? `Yes (+${rate(cfg.rice)}/person)` : 'No'}`,
         `Drinks: ${g('drinks') || 'No'}`,
         `Exact guest count: ${last.guests}`,
-        `Website estimate (food only): ${money(last.food)} (${last.guests} × $${last.pp}). Delivery ${g('service') === 'Drop-off' ? 'from ' + money(last.delivery) : '$0'}, production fee ${last.fee ? 'about ' + money(last.fee) : 'none'}, plus tax (added in your quote).`,
+        `Website estimate (food only): ${money(last.food)} (${last.guests} × ${rate(last.pp)}). Delivery ${g('service') === 'Drop-off' ? 'from ' + money(last.delivery) : '$0'}, production fee ${last.fee ? 'about ' + money(last.fee) : 'none'}, plus tax (added in your quote).`,
         g('budget') && `Budget (their words): ${g('budget')}`,
         diet && `Dietary needs (their words): ${diet}`,
         g('heard-about') && `Heard about us: ${g('heard-about')}`,
