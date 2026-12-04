@@ -116,7 +116,7 @@ const description = 'What Cambodian BBQ catering costs in LA: $16–35 per perso
       </ul>
 
       <h2 id="ctx-h">How we compare</h2>
-      <p>{marketContext.text} (Source: <a href={marketContext.sourceUrl} rel="noopener">{marketContext.sourceName}</a>.) Our packages run $20 to $33 per person, and every one comes with rice, sides and house sauces.</p>
+      <p>{marketContext.text} (Source: <a href={marketContext.sourceUrl} rel="noopener">{marketContext.sourceName}</a>.) Our packages run ${packages[0].price} to ${packages[packages.length - 1].price} per person, and every one comes with rice, sides and house sauces.</p>
       <p><a href="/catering-menu">See the full catering menu</a> · <a href="/catering">All catering options</a></p>
     </div>
   </section>

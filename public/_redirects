@@ -1,4 +1,12 @@
 # Netlify redirects: old Square Online URLs -> new pages.
+
+# One home address for search engines: send the bare domain and the Netlify
+# address to https://www.kreungla.com. Deploy previews (deploy-preview-N--...)
+# use a different address, so they keep working.
+https://kreungla.com/*              https://www.kreungla.com/:splat   301!
+http://kreungla.com/*               https://www.kreungla.com/:splat   301!
+https://kreung-site.netlify.app/*   https://www.kreungla.com/:splat   301!
+http://kreung-site.netlify.app/*    https://www.kreungla.com/:splat   301!
 # /corporate-catering and /catering keep their exact URLs (already indexed).
 
 # Astro names the sitemap sitemap-index.xml; this makes /sitemap.xml work too.
