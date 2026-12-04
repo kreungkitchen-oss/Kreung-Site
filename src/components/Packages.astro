@@ -1,11 +1,13 @@
 ---
 import { packages, packagesNote, policies, money, minimumsText } from '../data/business';
-interface Props { headingLevel?: 2 | 3 | 4; showMinimums?: boolean; steps?: boolean }
-const { headingLevel = 3, showMinimums = true, steps = false } = Astro.props;
+interface Props { headingLevel?: 2 | 3 | 4; showMinimums?: boolean; steps?: boolean; onsite?: boolean }
+const { headingLevel = 3, showMinimums = true, steps = false, onsite = false } = Astro.props;
+// On-site pages leave out packages not offered for our grill on-site (Sam, 2026-12-04).
+const shown = onsite ? packages.filter((p) => p.onsite !== false) : packages;
 const H = `h${headingLevel}`;
 ---
 <div class="tiers">
-  {packages.map((p) => (
+  {shown.map((p) => (
     <article class={`tier${p.popular ? ' pop' : ''}`} data-step={steps ? '' : undefined}>
       {p.popular && <span class="badge">Most popular</span>}
       <H class="nm">{p.name}</H>
@@ -14,6 +16,7 @@ const H = `h${headingLevel}`;
         <li>{p.proteins === '1 protein' ? 'Choose 1 protein' : p.proteins === '2 proteins' ? 'Choose 2 proteins' : p.proteins}</li>
         <li>{p.sides}</li>
         <li>{p.bestFor}</li>
+        {!onsite && p.onsite === false && <li>Drop-off and pickup only</li>}
       </ul>
     </article>
   ))}

@@ -21,6 +21,7 @@ Founded January 1, 2024 by Sam Oum and Christina. Contact: ${business.email}, te
 - Minimum order: ${minimumsText}.
 - Book at least ${policies.leadTimeDays} days ahead. We reply within 24 hours, usually the same day.
 - Delivery: ${policies.deliveryArea}, from $${policies.deliveryFrom}. We deliver and set up.
+- On-site grill events start at $20 per person.
 - On-site events are self-sufficient: ${policies.onsiteSetup.replace(/^We/, 'we')}
 - Cuisine: Cambodian (Khmer) and Southeast Asian BBQ. Vegan tofu skewers. No dairy or peanuts in our food.
 
@@ -32,7 +33,7 @@ Founded January 1, 2024 by Sam Oum and Christina. Contact: ${business.email}, te
 
 ## Catering packages (per person)
 
-${packages.map((p) => `- ${p.name}: $${p.price} per person. ${p.proteins}; ${p.sides}. Best for ${p.bestFor.toLowerCase()}.${p.popular ? ' Most popular.' : ''}`).join('\n')}
+${packages.map((p) => `- ${p.name}: $${p.price} per person. ${p.proteins}; ${p.sides}. Best for ${p.bestFor.toLowerCase()}.${p.popular ? ' Most popular.' : ''}${p.onsite === false ? ' Drop-off and pickup only (not for on-site grilling).' : ''}`).join('\n')}
 - ${packagesNote}
 
 ## Catering policies

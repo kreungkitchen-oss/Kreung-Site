@@ -4,6 +4,7 @@ import { policies, money } from '../data/business';
 import photo from '../assets/photos/grill-wide.jpg';
 
 const faqs = [
+  { q: 'How much does on-site grilling cost per person?', a: 'On-site packages start at $20 per person. The $16 Bowl Bar is for drop-off and pickup only.' },
   { q: 'What is the minimum for on-site grilling?', a: `The minimum is ${money(policies.minimumOnsite)} for our grill on-site.` },
   { q: 'Is there a production fee?', a: `Yes. On-site cooking has a ${policies.productionFeeOnsitePct}% production fee, starting at $${policies.productionFeeOnsiteMin}. ${policies.productionFeeNote}` },
   { q: 'What events is live grilling good for?', a: 'Company events, parties and weddings. Anywhere you want the smell of the grill and food served hot off the fire.' },

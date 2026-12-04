@@ -78,7 +78,7 @@ const crumbs = [
     <section class="sec" {...tone('plum')} aria-labelledby="pk-h">
       <div class="wrap">
         <div class="head"><h2 id="pk-h">Packages</h2><p class="lede">Priced per person.</p></div>
-        <Packages />
+        <Packages onsite={p.estimateService === 'On-site grill'} />
         <p class="dl"><a href="/catering-pricing">How pricing works</a> · <a href="/catering-menu">Catering menu</a> · <a href="/catering">All catering</a></p>
       </div>
     </section>

@@ -36,6 +36,7 @@ The marketing website for Kreung LA (kreungla.com), a Cambodian street BBQ cater
   - Signature $25/person (most popular): 2 proteins; rice, coconut corn, pickled veggies. For office lunches and team events.
   - The Full Experience $35/person: all 4 meats including short rib; coconut lime leaf rice. For weddings and celebrations.
   - Every package includes house sauces.
+  - On-site grill events start at $20/person; the Bowl Bar is drop-off and pickup only (Sam, Dec 4 2026).
 - Catering menu items: grilled lemongrass chicken, beef skewers, tofu skewers (vegan), short rib, coconut chive corn salad, pickled vegetables, rice options incl. coconut lime leaf rice, house sauces. Drinks (bottled water, sodas, sparkling water) available separately.
 - Pricing summary: packages $16–35 per person; most orders $20–25 per person; premium spread $35/person (Sam, Nov 27 2026).
 - Minimums (Sam, Nov 27 2026): $500 for weekday (Mon–Fri) pickup and drop-off; $1,000 on weekends (Sat–Sun); $2,000 for our grill on-site. Reason for the weekend minimum: the crew is at farmers markets and Smorgasburg on weekends.
