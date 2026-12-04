@@ -12,12 +12,12 @@ import { join, relative } from 'node:path';
 const DIST = new URL('../dist/', import.meta.url).pathname;
 const SKIP = new Set(['styleguide.html']);
 // Small utility pages (not indexed) only need a short message.
-const UTILITY = new Set(['404.html', 'thanks.html', 'rewards-thanks.html']);
+const UTILITY = new Set(['404.html', 'thanks.html', 'holiday-thanks.html', 'rewards-thanks.html']);
 
 // Text that must appear on specific pages (beyond the generic checks).
 const MUST = {
   'index.html': ['Cambodian BBQ', '$20', 'Westwood Village Farmers Market', 'kreungkitchen@gmail.com', 'CBS News Los Angeles', 'Sharing Cambodian cuisine', 'Live Nation has booked us', 'How rewards work'],
-  'catering.html': ['$20–25', '$33', '$1,000', '$2,000', 'How it works', 'within 24 hours', 'Vegan', 'Sony Pictures', '4 events in 12 months', 'generators', 'Drinks are sold separately'],
+  'catering.html': ['$20–25', '$35', '$1,000', '$2,000', 'How it works', 'within 24 hours', 'Vegan', 'Sony Pictures', '4 events in 12 months', 'generators', 'Drinks are sold separately'],
   'catering/culver-city.html': ['Culver City', '$1,000', 'catering page'],
   'catering/santa-monica.html': ['Santa Monica', '$1,000', 'Santa Monica farmers market'],
   'catering/playa-vista.html': ['Playa Vista', '12775 Millennium Dr', '$1,000'],
@@ -37,6 +37,8 @@ const MUST = {
   'press.html': ['Los Angeles Times', 'L.A. TACO', 'CBS News Los Angeles', 'Follow My Gut'],
   'rewards.html': ['$5 off', '$15 minimum'],
   'thanks.html': ['24 hours'],
+  'holiday-thanks.html': ['24 hours'],
+  'holiday-special.html': ['Feeds 20 for $500', '20 Sampler Plates', 'Dates & spots left', 'Christmas Eve', '+$50', '90232', 'Anything we should know?'],
 };
 
 const files = [];

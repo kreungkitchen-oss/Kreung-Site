@@ -10,6 +10,7 @@ import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { tone } from '../data/tones';
 import PressGrid from '../components/PressGrid.astro';
+import HolidayPromo from '../components/HolidayPromo.astro';
 import { business, policies, links, press, story, rewards, money, khmer, kreungIngredients, videos, minimumsText } from '../data/business';
 
 import logo from '../assets/brand/logo-horizontal.png';
@@ -134,6 +135,9 @@ const herbs = [...kreungIngredients, ...kreungIngredients];
       <p class="dl" data-step>Delivery covers {policies.deliveryArea}, from ${policies.deliveryFrom}, setup included. <a href="/catering-pricing">How pricing works</a></p>
     </div>
   </section>
+
+  <!-- 4c. HOLIDAY SPECIAL PROMO (hides itself after the end date) -->
+  <HolidayPromo />
 
   <!-- 5. DOORS -->
   <section class="sec" {...tone('cream')} aria-labelledby="doors-h">

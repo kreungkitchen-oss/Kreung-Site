@@ -7,6 +7,7 @@ import '@fontsource/moul/khmer-400.css';
 import '../styles/global.css';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
+import HolidayBanner from '../components/HolidayBanner.astro';
 import Footer from '../components/Footer.astro';
 import TextUs from '../components/TextUs.astro';
 import Flood from '../components/Flood.astro';
@@ -44,6 +45,7 @@ const { jsonLd = [], ...seo } = Astro.props;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <Flood />
+    <HolidayBanner />
     <Header />
     <main id="main" tabindex="-1">
       <slot />

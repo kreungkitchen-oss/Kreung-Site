@@ -1,0 +1,280 @@
+---
+/**
+ * /holiday-special — Holiday Catering Special landing page (Sam, Dec 3 2026).
+ * Dates, spots and end date come from src/data/holidaySpecial.ts.
+ * Booking form: Netlify Forms ("holiday-special"), honeypot, works without JS.
+ * Optional hero photo: drop a file at public/images/holiday-sampler.jpg.
+ */
+import { existsSync } from 'node:fs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { holidaySpecial as hs, upcomingHolidayDates, holidayActive } from '../data/holidaySpecial';
+import { business } from '../data/business';
+import { tone } from '../data/tones';
+
+const dates = upcomingHolidayDates();
+const open = dates.filter((d) => !d.booked);
+const active = holidayActive();
+const hasPhoto = existsSync(new URL('../../public/images/holiday-sampler.jpg', import.meta.url));
+const crumbs = [{ name: 'Home', path: '/' }, { name: 'Catering', path: '/catering' }, { name: 'Holiday Special', path: hs.path }];
+---
+<BaseLayout
+  title="Holiday Catering Special: Feeds 20 for $500 | Kreung LA"
+  description="20 Cambodian BBQ sampler plates for $500 plus tax, delivered in LA at 5, 6 or 7 PM. Only a few spots each day through Dec 31. Book a date."
+  path={hs.path}
+  image={hasPhoto ? '/images/holiday-sampler.jpg' : undefined}
+>
+  <section class="sec hs-top" {...tone('cream')} aria-labelledby="hs-h1">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <div class:list={['hs-card', { 'hs-card--photo': hasPhoto }]}>
+        <div class="hs-card__body">
+          <p class="hs-kicker">Kreung LA · Cambodian Street BBQ</p>
+          <h1 id="hs-h1" class="hs-h1">Holiday Catering Special</h1>
+          <p class="hs-badge"><span>Feeds 20 for $500</span> <small>{hs.priceNote}</small></p>
+          <p class="hs-plates">{hs.plates}</p>
+          <p class="hs-min">{hs.minimumLine} Plus tax.</p>
+          <ul class="hs-pills" aria-label="Delivery and add-ons">
+            {hs.deliveryFees.map((f) => <li>{f}</li>)}
+            <li>5, 6 or 7 PM drop-off</li>
+            <li>Add coconut lime leaf rice +$50</li>
+          </ul>
+          <p class="hs-small">{hs.delivery} {hs.confirm}</p>
+          <div class="btn-row"><a class="btn btn--y" href="#book">Book a date</a></div>
+        </div>
+        {hasPhoto && (
+          <img class="hs-card__photo" src="/images/holiday-sampler.jpg" alt="A Kreung LA holiday sampler plate with grilled chicken, beef skewer, pork belly, coconut corn, pickled veggies and rice" width="1090" height="908" fetchpriority="high" loading="eager" />
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec hs-dates" {...tone('plum')} aria-labelledby="dates-h">
+    <div class="wrap">
+      <h2 id="dates-h">Dates &amp; spots left</h2>
+      {active && dates.length ? (
+        <ul class="hs-grid">
+          {dates.map((d) => (
+            <li class:list={['hs-tile', { 'hs-tile--hol': d.special, 'hs-tile--booked': d.booked }]} data-date={d.date}>
+              <span class="hs-tile__dow">{d.label ? <abbr title={d.label}>{d.tileTop}</abbr> : d.dow}</span>
+              <span class="hs-tile__md">{d.md}</span>
+              <span class="hs-tile__spots">{d.spotsText}</span>
+              {d.label && <span class="visually-hidden">, {d.label}</span>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>The holiday special has ended. Thank you! You can still <a href="/catering#estimate">get a catering quote</a>.</p>
+      )}
+      <p class="hs-note">First come, first served. Book your date with the form below.</p>
+    </div>
+  </section>
+
+  <section class="sec hs-form" id="book" {...tone('cream')} aria-labelledby="book-h">
+    <div class="wrap wrap--narrow">
+      <h2 id="book-h">Book your Holiday Special</h2>
+      <p class="hs-intro">Feeds 20 for $500 + tax. Pick your date and delivery time, and we'll confirm and send your invoice within 24 hours.</p>
+      {active && open.length ? (
+        <form class="card hs-f" name={hs.formName} method="POST" action="/holiday-thanks" data-netlify="true" netlify-honeypot="website" data-hs-form>
+          <input type="hidden" name="form-name" value={hs.formName} />
+          <input type="hidden" name="offer" value="Holiday Catering Special: Feeds 20 for $500 (plus tax)" />
+          <input type="hidden" name="estimate" value="$500 + delivery + tax" data-hs-est-field />
+          <p class="visually-hidden"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+
+          <div class="hs-errsum" role="alert" tabindex="-1" data-hs-errsum hidden></div>
+
+          <div class="row2">
+            <div class="field"><label for="h-name">Full name <span aria-hidden="true">*</span></label><input id="h-name" name="name" type="text" autocomplete="name" required aria-describedby="h-name-err" /><span class="err" id="h-name-err" data-err></span></div>
+            <div class="field"><label for="h-email">Email <span aria-hidden="true">*</span></label><input id="h-email" name="email" type="email" autocomplete="email" required aria-describedby="h-email-err" /><span class="err" id="h-email-err" data-err></span></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="h-phone">Phone <span aria-hidden="true">*</span></label><input id="h-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="h-phone-err" /><span class="err" id="h-phone-err" data-err></span></div>
+            <div class="field">
+              <label for="h-date">Pick your date <span aria-hidden="true">*</span></label>
+              <select id="h-date" name="date" required aria-describedby="h-date-err">
+                <option value="">Choose a date</option>
+                {open.map((d) => <option value={d.value} data-date={d.date}>{d.option}</option>)}
+              </select>
+              <span class="err" id="h-date-err" data-err></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="h-addr">Delivery address <span aria-hidden="true">*</span></label>
+            <input id="h-addr" name="address" type="text" autocomplete="street-address" required aria-describedby="h-addr-hint h-addr-err" />
+            <span class="hint" id="h-addr-hint">Street, city and ZIP. Delivery only, no pickup. Free within 4 miles of 90232, $50 for 4–10 miles, past 10 miles $50 + $1/mile round trip.</span>
+            <span class="err" id="h-addr-err" data-err></span>
+          </div>
+          <fieldset class="field hs-opts">
+            <legend>Delivery time <span aria-hidden="true">*</span></legend>
+            <div class="hs-opts__row">
+              {['5:00 PM', '6:00 PM', '7:00 PM'].map((t, i) => <label><input type="radio" name="time" value={t} required checked={i === 0} /><span>{t}</span></label>)}
+            </div>
+          </fieldset>
+          <fieldset class="field hs-opts hs-opts--stack">
+            <legend>Coconut lime leaf rice upgrade <span aria-hidden="true">*</span></legend>
+            <div class="hs-opts__row">
+              <label><input type="radio" name="rice-upgrade" value="No thanks, regular rice" required checked /><span>No thanks, regular rice</span></label>
+              <label><input type="radio" name="rice-upgrade" value="Yes, coconut lime leaf rice for all 20 (+$50)" data-upgrade /><span>Yes, coconut lime leaf rice for all 20 (+$50)</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="h-notes">Notes <span class="opt">(optional)</span></label><textarea id="h-notes" name="notes" aria-describedby="h-notes-hint"></textarea><span class="hint" id="h-notes-hint">Anything we should know? (company name, allergies, parking, occasion)</span></div>
+
+          <p class="hs-est" aria-live="polite">Your estimate: <strong data-hs-est>$500 + delivery + tax</strong></p>
+          <p class="hs-req"><span aria-hidden="true">*</span> Required</p>
+          <button class="btn btn--hs btn--block" type="submit" data-hs-btn>Book my date</button>
+          <p class="hs-fine">{hs.confirm} Questions? Text <a href={`sms:${business.phone.e164}`}>{business.phone.display}</a>.</p>
+        </form>
+        <div class="card hs-done" role="status" tabindex="-1" data-hs-done hidden>
+          <p class="hs-done__h">Got it, thank you!</p>
+          <p>We'll confirm your date and send your invoice within 24 hours. Questions? Text us at <a href={`sms:${business.phone.e164}`}>{business.phone.display}</a> or email <a href={`mailto:${business.email}`}>{business.email}</a>.</p>
+        </div>
+      ) : (
+        <p class="card">All holiday dates are booked. Text <a href={`sms:${business.phone.e164}`}>{business.phone.display}</a> to join the waitlist, or <a href="/catering#estimate">get a regular catering quote</a>.</p>
+      )}
+      <p class="hs-back">Planning something bigger? See <a href="/catering">all catering</a> or our <a href="/holiday-party-catering">holiday party catering</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    // Hide past dates without waiting for a rebuild (LA time).
+    var t = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    document.querySelectorAll('.hs-tile[data-date], #h-date option[data-date]').forEach(function (el) {
+      if (el.getAttribute('data-date') < t) el.remove();
+    });
+
+    var form = document.querySelector('[data-hs-form]');
+    if (!form) return;
+    form.setAttribute('novalidate', '');
+    var btn = form.querySelector('[data-hs-btn]');
+    var est = form.querySelector('[data-hs-est]');
+    var estField = form.querySelector('[data-hs-est-field]');
+    var sum = form.querySelector('[data-hs-errsum]');
+    var done = document.querySelector('[data-hs-done]');
+    var contact = 'Text us at (562) 726-5072 or email kreungkitchen@gmail.com.';
+
+    // Live estimate
+    function updateEst() {
+      var up = form.querySelector('[data-upgrade]').checked;
+      var txt = (up ? '$550' : '$500') + ' + delivery + tax';
+      est.textContent = txt; estField.value = txt;
+    }
+    form.querySelectorAll('input[name="rice-upgrade"]').forEach(function (r) { r.addEventListener('change', updateEst); });
+    updateEst();
+
+    var labels = { name: 'Please enter your full name.', email: 'Please enter a valid email.', phone: 'Please enter your phone number.', date: 'Please pick a date.', address: 'Please enter the delivery address.' };
+    function setErr(el, msg) {
+      var e = document.getElementById(el.id + '-err');
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (e) e.textContent = msg || '';
+    }
+    form.querySelectorAll('input[required]:not([type=radio]), select[required]').forEach(function (el) {
+      el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true' && el.checkValidity()) setErr(el, ''); });
+    });
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var bad = [];
+      form.querySelectorAll('input[required]:not([type=radio]), select[required]').forEach(function (el) {
+        var ok = el.checkValidity() && el.value.trim() !== '';
+        setErr(el, ok ? '' : labels[el.name]);
+        if (!ok) bad.push(el);
+      });
+      if (bad.length) {
+        sum.hidden = false;
+        sum.textContent = 'Please fix ' + (bad.length === 1 ? 'this field' : 'these ' + bad.length + ' fields') + ': ' + bad.map(function (el) { return labels[el.name].replace('Please ', '').replace(/\.$/, ''); }).join('; ') + '.';
+        bad[0].focus();
+        return;
+      }
+      sum.hidden = true;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      var ctrl = 'AbortController' in window ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); fail(); }, 15000);
+      var finished = false;
+      function fail() {
+        if (finished) return; finished = true; clearTimeout(timer);
+        btn.disabled = false; btn.textContent = 'Book my date';
+        sum.hidden = false;
+        sum.textContent = "Sorry, something went wrong and your request didn't go through. Please try again, or " + contact.charAt(0).toLowerCase() + contact.slice(1);
+        sum.focus();
+      }
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString(), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          if (finished) return; finished = true; clearTimeout(timer);
+          form.hidden = true; done.hidden = false; done.focus();
+        })
+        .catch(fail);
+    });
+  })();
+</script>
+
+<style>
+  .hs-top { padding-block: 20px clamp(36px, 5vw, 64px); }
+  .hs-card { display: grid; gap: 28px; text-align: center; justify-items: center; background: #2b1b3f; color: #fdf2db; border-radius: 14px; padding: clamp(24px, 5vw, 56px); margin-top: 16px; overflow: hidden; }
+  .hs-card--photo { align-items: center; }
+  @media (min-width: 900px) { .hs-card--photo { grid-template-columns: 1.4fr 1fr; } }
+  .hs-card__photo { width: 100%; height: 100%; max-height: 520px; object-fit: cover; border-radius: 14px; border: 3px solid #ffcf2b; }
+  .hs-card__body { display: grid; justify-items: center; }
+  .hs-card--photo { text-align: left; }
+  @media (min-width: 900px) { .hs-card--photo .hs-card__body { justify-items: start; } .hs-card--photo .hs-pills { justify-content: flex-start; } }
+  .hs-kicker { color: #ffcf2b; font-weight: 800; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
+  .hs-h1 { color: #ff3270; -webkit-text-stroke: 0; text-shadow: none; font-size: clamp(44px, 8vw, 96px); margin: 0 0 22px; }
+  .hs-badge { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 8px; background: #ffcf2b; color: #2b1b3f; padding: 10px 20px; border-radius: 14px; box-shadow: 6px 6px 0 #4aa3bc; font-weight: 850; font-stretch: 80%; font-size: clamp(26px, 4vw, 40px); line-height: 1.05; text-transform: uppercase; margin-bottom: 22px; }
+  .hs-badge small { font-size: 0.5em; font-weight: 700; text-transform: none; font-stretch: 100%; }
+  .hs-plates { font-size: clamp(18px, 1.8vw, 21px); font-weight: 600; max-width: 52ch; }
+  .hs-min { max-width: 56ch; }
+  .hs-pills { list-style: none; padding: 0; margin: 6px 0 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .hs-pills li { border: 2px solid #ffcf2b; color: #ffcf2b; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 15px; }
+  .hs-small { font-size: 15px; opacity: 0.95; max-width: 60ch; }
+  .hs-card .btn--y { border-color: #ffcf2b; background: #ffcf2b; }
+
+  .hs-dates { padding-block: clamp(36px, 5vw, 64px); }
+  .hs-grid { list-style: none; padding: 0; margin: 20px 0 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 900px) { .hs-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px; } }
+  .hs-tile { display: grid; align-content: start; gap: 2px; text-align: center; background: #fdf2db; color: #2b1b3f; border: 2.5px solid #fdf2db; border-radius: 14px; padding: 14px 6px; }
+  .hs-tile--hol { background: #ffcf2b; border-color: #ffcf2b; }
+  .hs-tile abbr { text-decoration: none; }
+
+  .hs-tile__dow { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .hs-tile__md { font-weight: 850; font-stretch: 75%; font-size: clamp(28px, 3.4vw, 40px); line-height: 1; }
+  .hs-tile__lbl { font-size: 12px; font-weight: 700; line-height: 1.2; }
+  .hs-tile__spots { margin-top: 4px; font-size: 14px; font-weight: 800; color: #b8283a; }
+  .hs-tile--hol .hs-tile__spots { color: #9a1f3a; }
+  .hs-tile--booked { background: #5b4d6b; border-color: #5b4d6b; color: #fdf2db; }
+  .hs-tile--booked .hs-tile__spots { color: #fdf2db !important; }
+  .hs-tile--booked .hs-tile__md { text-decoration: line-through; }
+  .hs-tile--booked .hs-tile__spots { text-transform: uppercase; letter-spacing: 0.06em; }
+  .hs-note { font-weight: 700; }
+  .hs-intro { font-size: 18px; }
+  .hs-req { font-size: 14px; color: var(--muted); margin: -4px 0 14px; }
+  .btn--hs { background: #ff3270; border-color: #2b1b3f; color: #2b1b3f; font-weight: 850; font-size: 19px; box-shadow: 4px 4px 0 #ffcf2b; }
+
+  .hs-form { padding-block: clamp(48px, 6vw, 80px); }
+  .hs-f { margin-top: 20px; border: 2.5px solid #2b1b3f; border-radius: 14px; }
+  .row2 { display: grid; gap: 0 18px; }
+  @media (min-width: 640px) { .row2 { grid-template-columns: 1fr 1fr; } }
+  .hs-opts { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+  .hs-opts__row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hs-opts--stack .hs-opts__row { flex-direction: column; align-items: flex-start; }
+  .hs-opts label { position: relative; }
+  .hs-opts input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .hs-opts span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 2px solid #2b1b3f; border-radius: 14px; font-weight: 700; background: #fff; }
+  .hs-opts input:checked + span { background: #2b1b3f; color: #ffcf2b; }
+  .hs-opts input:checked + span::before { content: '✓ '; white-space: pre; }
+  .hs-opts input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .err { color: #b8283a; font-weight: 700; font-size: 15px; }
+  .err:empty { display: none; }
+  [aria-invalid='true'] { border-color: #b8283a !important; }
+  .hs-errsum { background: #fde3e6; color: #7a1626; border: 2px solid #b8283a; border-radius: 14px; padding: 12px 16px; font-weight: 700; margin-bottom: 18px; }
+  .hs-est { font-size: 18px; margin: 4px 0 6px; }
+  .hs-done { margin-top: 20px; border: 2.5px solid #2b1b3f; border-radius: 14px; font-size: 18px; }
+  .hs-done__h { font-weight: 850; font-size: 26px; margin-bottom: 8px; }
+  .hs-done a { font-weight: 800; }
+  .btn--hs[disabled] { opacity: 0.7; cursor: wait; }
+  .opt { font-weight: 500; color: var(--muted); }
+  .hs-fine { margin: 14px 0 0; font-size: 15px; }
+  .hs-fine a, .hs-back a, .hs-form p a { font-weight: 800; }
+  .hs-back { margin-top: 24px; font-weight: 600; }
+</style>

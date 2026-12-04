@@ -1,0 +1,39 @@
+---
+/**
+ * Slim site-wide bar for the Holiday Catering Special, above the header.
+ * Reads src/data/holidaySpecial.ts. Not built after the end date, and a tiny
+ * script hides it in the browser once the end date has passed (in LA time),
+ * even if the site hasn't been rebuilt.
+ * Pink is #D61F5A (white text 5.0:1, AA) instead of #FF3270 (3.5:1).
+ */
+import { holidaySpecial, holidayActive } from '../data/holidaySpecial';
+const show = holidayActive();
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+---
+{show && (
+  <aside class="hbar" aria-label="Holiday catering special" data-hbar data-end={holidaySpecial.endDate}>
+    <div class="hbar__in">
+      <p class="hbar__txt"><strong>HOLIDAY CATERING SPECIAL</strong><span aria-hidden="true"> · </span><span>Feeds 20 for $500</span><span aria-hidden="true"> · </span><span>limited dates through 12/31</span></p>
+      {here !== holidaySpecial.path && <a class="hbar__btn" href={holidaySpecial.path}>Book a date</a>}
+    </div>
+  </aside>
+)}
+<script is:inline>
+  (function () {
+    var b = document.querySelector('[data-hbar]');
+    if (!b) return;
+    var t = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    if (t > b.getAttribute('data-end')) b.hidden = true;
+  })();
+</script>
+<style>
+  .hbar { position: relative; z-index: 45; background: #d61f5a; color: #fff; }
+  .hbar__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px 12px; padding: 8px 14px 8px 100px; min-height: 48px; max-width: 1200px; margin-inline: auto; }
+  .hbar__txt { margin: 0; font-size: 13px; line-height: 1.35; font-weight: 600; letter-spacing: 0.02em; }
+  .hbar__txt strong { font-weight: 850; letter-spacing: 0.06em; }
+  .hbar__btn { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: #ffcf2b; color: #2b1b3f; border: 2px solid #2b1b3f; font-weight: 800; font-size: 14px; text-decoration: none; white-space: nowrap; }
+  .hbar__btn:hover { box-shadow: 3px 3px 0 #2b1b3f; }
+  .hbar__btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  @media (min-width: 700px) { .hbar__in { justify-content: center; } }
+  @media (min-width: 1040px) { .hbar__in { padding-left: 160px; } .hbar__txt { font-size: 15px; } }
+</style>
