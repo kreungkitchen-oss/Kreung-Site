@@ -21,7 +21,7 @@ The marketing website for Kreung LA (kreungla.com), a Cambodian street BBQ cater
 
 ## Business facts (single source of truth — never invent facts beyond these)
 - Name: Kreung LA (formerly Kreung Kitchen). Founded January 1, 2024. Owners: Sam Oum and Christina. Based in Culver City, Los Angeles, CA.
-- Contact: kreungkitchen@gmail.com · Phone/text (562) 726-5072 (floating "Text us" button, approved by Sam) · Instagram @kreung_la · Yelp: yelp.com/biz/kreung-la-culver-city
+- Contact: kreungkitchen@gmail.com · Phone/text (562) 726-5072 (floating "Text us" button, approved by Sam) · Instagram @kreung_la · Yelp: yelp.com/biz/kreung-la-culver-city · Google Business Profile: https://www.google.com/maps?cid=10508658297789874158 (still named "Kreung Kitchen" on Google as of Dec 4 2026)
 - What we are: Cambodian street BBQ. Fire-grilled meats marinated in kreung, the Cambodian herb paste of lemongrass, galangal, turmeric, makrut lime leaves, garlic and shallots. Served with rice, coconut corn, pickled vegetables and house sauces.
 - Weekly markets:
   - Thursday: Westwood Village Farmers Market, 1036 Broxton Ave, Los Angeles, 12–5 PM

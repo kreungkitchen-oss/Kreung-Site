@@ -27,6 +27,9 @@ export const business = {
   phone: { display: '(562) 726-5072', e164: '+15627265072' },
   instagram: { handle: '@kreung_la', url: 'https://www.instagram.com/kreung_la' },
   yelp: { url: 'https://www.yelp.com/biz/kreung-la-culver-city' },
+  // Google Business Profile (Sam, 2026-12-04). Short link by place ID (CID), from Sam's Maps link.
+  // The profile is still named "Kreung Kitchen" on Google; TODO(Sam): rename it to Kreung LA.
+  google: { url: 'https://www.google.com/maps?cid=10508658297789874158' },
   taglines: {
     main: 'Cambodian Street BBQ',
     mission: 'Rooted in culture. Built for community.',
@@ -53,6 +56,7 @@ export const links = {
   giftCards: '', // Not set up yet in Square (Sam, 2026-11-24). Gift card links stay hidden until this is filled in.
   instagram: business.instagram.url,
   yelp: business.yelp.url,
+  google: business.google.url,
   rewardsInfo: 'https://squareup.com/loyalty/3PMJRQ6KW741N', // "How rewards work" (Square Loyalty, from Sam 2026-11-24)
 };
 
