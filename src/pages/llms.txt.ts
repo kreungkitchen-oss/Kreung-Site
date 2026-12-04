@@ -3,7 +3,7 @@
  * Built from src/data/business.ts so it never drifts from the site.
  */
 import type { APIRoute } from 'astro';
-import { business, packages, packagesNote, policies, markets, marketNote, otherMarkets, cateringMenu, clients, clientNote, caseStudies, ratings, rewards, money, SITE_URL, minimumsText } from '../data/business';
+import { business, packages, packagesNote, policies, markets, marketNote, otherMarkets, cateringMenu, clients, clientNote, caseStudies, ratings, rewards, money, press, packagePricesText, SITE_URL, minimumsText } from '../data/business';
 import { cities } from '../data/cities';
 
 const u = (p: string) => `${SITE_URL}${p}`;
@@ -17,7 +17,7 @@ Founded January 1, 2024 by Sam Oum and Christina. Contact: ${business.email}, te
 
 ## Catering at a glance
 
-- Price: most orders are ${policies.typicalRange} per person. Premium spread (all four meats including short rib, plus coconut lime leaf rice): $${policies.premiumTop} per person.
+- Price: packages are ${packagePricesText} per person; most orders are ${policies.typicalRange} per person. Premium spread (all four meats including short rib, plus coconut lime leaf rice): $${policies.premiumTop} per person.
 - Minimum order: ${minimumsText}.
 - Book at least ${policies.leadTimeDays} days ahead. We reply within 24 hours, usually the same day.
 - Delivery: ${policies.deliveryArea}, from $${policies.deliveryFrom}. We deliver and set up.
@@ -67,6 +67,15 @@ ${clients.join(', ')}.
 ${clientNote}
 
 ${caseStudies.map((c) => `- ${c.client}: ${c.text}`).join('\n')}
+
+## Our story
+
+Sam Oum was born in Khao-I-Dang, a refugee camp on the Thai-Cambodian border, and grew up in North Carolina, far from any Cambodian community. He moved to Long Beach in 2011 and to Culver City in 2017, where he met Christina and started cooking his mother's dishes. For years he told his mother, Mak, "I'm gonna bring Cambodian food to LA." She passed in late November 2023. On January 1, 2024, her birthday, Kreung LA got its first catering order. More at ${u('/about')}.
+
+## Press
+
+${press.map((p) => `- ${p.name}${p.title ? `: "${p.title}"` : ''}${p.url ? ` (${p.url})` : ''}`).join('\n')}
+- More at ${u('/press')}.
 
 ## Rewards
 

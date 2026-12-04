@@ -8,12 +8,12 @@ import Reviews from '../components/Reviews.astro';
 import Faq from '../components/Faq.astro';
 import Estimator from '../components/Estimator.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { policies, money, cateringMenu, press, clientNote, minimumsText } from '../data/business';
+import { policies, money, cateringMenu, press, clientNote, minimumsText, packagePricesText } from '../data/business';
 import office from '../assets/photos/event-office-lunch.jpg';
 import skewers from '../assets/photos/food-skewers-tray.jpg';
 
 const faqs = [
-  { q: 'How much does corporate catering cost?', a: `Our packages are $20, $25 and $33 per person. Most office lunches pick the $25 Signature package with 2 proteins. Delivery starts at $${policies.deliveryFrom}, and sales tax applies.` },
+  { q: 'How much does corporate catering cost?', a: `Our packages are ${packagePricesText} per person. Most office lunches pick the $25 Signature package with 2 proteins. Delivery starts at $${policies.deliveryFrom}, and sales tax applies.` },
   { q: 'What is the minimum order for office catering?', a: `The minimum is ${minimumsText}.` },
   { q: 'How far ahead do we need to book?', a: `Please book at least ${policies.leadTimeDays} days (2 weeks) ahead. ${policies.responseTime}` },
   { q: 'Do you deliver and set up?', a: `Yes. We deliver to ${policies.deliveryArea}. Delivery starts at $${policies.deliveryFrom} and includes setup.` },
@@ -31,7 +31,7 @@ const crumbs = [
 ---
 <BaseLayout
   title="Corporate Catering in Los Angeles | Kreung LA"
-  description="Cambodian BBQ catering for LA offices and teams. From $20 per person, 30 to 300+ guests, delivered and set up. See a price now, quote in 24 hours."
+  description="Cambodian BBQ catering for LA offices and teams. From $16 per person, 30 to 300+ guests, delivered and set up. See a price now, quote in 24 hours."
   path="/corporate-catering"
 >
   <section class="sec s-yellow page-hero">
@@ -39,7 +39,7 @@ const crumbs = [
       <div>
         <Breadcrumbs items={crumbs} />
         <h1>Corporate Catering in Los Angeles: Cambodian BBQ for Your Team</h1>
-        <p class="lede">Team lunches, all-hands, client days and office parties. We bring hot, fire-grilled food and set it up, so you can get back to work. Packages from $20 per person.</p>
+        <p class="lede">Team lunches, all-hands, client days and office parties. We bring hot, fire-grilled food and set it up, so you can get back to work. Packages from $16 per person.</p>
         <div class="btn-row">
           <a class="btn" href="#estimate">Get your estimate</a>
           <a class="btn btn--o" href="/catering-menu">See the menu</a>

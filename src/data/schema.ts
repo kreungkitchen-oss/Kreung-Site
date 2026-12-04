@@ -1,10 +1,12 @@
 /** JSON-LD builders. Only use facts from business.ts. */
-import { business, BUSINESS_ID, SITE_URL, ratings, videos, packages, packagesNote, policies } from './business';
+import { business, BUSINESS_ID, SITE_URL, ratings, videos, packages, packagesNote, policies, press } from './business';
 import { cities } from './cities';
 
 export const businessEntity = () => ({
   '@context': 'https://schema.org',
-  '@type': ['FoodEstablishment', 'Caterer'],
+  // 'Caterer' is not a schema.org type, so validators flagged it. FoodEstablishment
+  // is the closest real type; the catering offers below say what we do.
+  '@type': 'FoodEstablishment',
   '@id': BUSINESS_ID,
   name: business.name,
   alternateName: business.alternateName,
@@ -47,6 +49,18 @@ export const businessEntity = () => ({
       priceSpecification: { '@type': 'UnitPriceSpecification', price: p.price, priceCurrency: 'USD', unitText: 'per person' },
     })),
   },
+  knowsAbout: ['Cambodian food', 'Khmer cuisine', 'Kreung (Cambodian herb paste)', 'Corporate catering', 'Event catering', 'Barbecue'],
+  // Press coverage helps search engines and AI assistants confirm who we are.
+  subjectOf: [
+    ...press.filter((p) => p.url).map((p) => ({
+      '@type': 'CreativeWork',
+      name: p.title ?? p.name,
+      url: p.url,
+      publisher: { '@type': 'Organization', name: p.name },
+    })),
+    { '@type': 'VideoObject', name: videos.cbs.title, embedUrl: videos.cbs.player, thumbnailUrl: videos.cbs.poster, ...(videos.cbs.uploadDate ? { uploadDate: videos.cbs.uploadDate } : {}), publisher: { '@type': 'Organization', name: videos.cbs.outlet } },
+  ],
+  // TODO(Sam): add the Google Business Profile (Maps) link here once you have it.
   sameAs: [business.instagram.url, business.yelp.url],
   // aggregateRating intentionally omitted: Google and Yelp ratings are separate
   // third-party platforms, and Google's guidelines don't allow self-serving
