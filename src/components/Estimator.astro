@@ -18,6 +18,8 @@ const heard = ['Google', 'ChatGPT or other AI', 'Instagram', 'Yelp', 'Catering m
 const cfg = {
   prices: Object.fromEntries(packages.map((p) => [p.id, p.price])),
   names: Object.fromEntries(packages.map((p) => [p.id, p.name])),
+  noOnsite: packages.filter((p) => p.onsite === false).map((p) => p.id),
+  popular: packages.find((p) => p.popular)?.id,
   delivery: policies.deliveryFrom,
   feeDropPct: policies.productionFeeDropoffPct,
   feeDropMin: policies.productionFeeDropoffThreshold,
@@ -98,7 +100,7 @@ const cfg = {
             <span class="lbl" id="lbl-pkg">Package</span>
             <div class="pk-choices" role="radiogroup" aria-labelledby="lbl-pkg">
               {packages.map((p) => (
-                <label class="pk-choice"><input type="radio" name="package" value={p.id} checked={p.popular} /><span><b>{p.name}</b> ${p.price}/person<small>{p.proteins}. {p.sides}.</small></span></label>
+                <label class="pk-choice"><input type="radio" name="package" value={p.id} checked={p.popular} /><span><b>{p.name}</b> ${p.price}/person<small>{p.proteins}. {p.sides}.{p.onsite === false && ' Drop-off and pickup only.'}</small></span></label>
               ))}
             </div>
           </div>
@@ -234,7 +236,21 @@ const cfg = {
     let last = { food: 0, delivery: 0, fee: 0, tax: 0, total: 0, pp: 0, guests: 0, warns: [] as string[] };
     $('[data-live]').removeAttribute('hidden');
     $<HTMLElement>('[data-static]').hidden = true;
+    // Packages not offered on-site (Bowl Bar) can't be picked with "On-site grill" (Sam, 2026-12-04).
+    const syncOnsite = () => {
+      const onsiteSel = val('service') === 'On-site grill';
+      form.querySelectorAll<HTMLInputElement>('[name="package"]').forEach((r) => {
+        const off = onsiteSel && cfg.noOnsite.includes(r.value);
+        r.disabled = off;
+        if (off && r.checked) {
+          r.checked = false;
+          const pop = form.querySelector<HTMLInputElement>(`[name="package"][value="${cfg.popular}"]`);
+          if (pop) pop.checked = true;
+        }
+      });
+    };
     const update = () => {
+      syncOnsite();
       const guests = Math.max(0, parseInt(val('guests'), 10) || 0);
       const price = cfg.prices[val('package')] || 0;
       const service = val('service');

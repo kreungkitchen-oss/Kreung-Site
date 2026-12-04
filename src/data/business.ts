@@ -184,6 +184,8 @@ export const packages: {
   sides: string;
   bestFor: string;
   popular?: boolean;
+  /** false = not offered for our grill on-site (drop-off and pickup only). */
+  onsite?: boolean;
 }[] = [
   {
     // Sam (2026-11-27): $16 entry option, served build-your-own in trays (no individual bowls).
@@ -193,6 +195,8 @@ export const packages: {
     proteins: 'Stir-fried lemongrass chicken (cha kreung)',
     sides: 'White rice and one side, served build-your-own in trays',
     bestFor: 'Budget-friendly team lunches',
+    // Sam (2026-12-04): on-site grill events start at $20, so the Bowl Bar is drop-off and pickup only.
+    onsite: false,
   },
   {
     id: 'classic',
