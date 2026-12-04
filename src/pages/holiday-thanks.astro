@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../data/business';
+---
+<BaseLayout
+  title="Thanks, we got your holiday request | Kreung LA"
+  description="Thanks for booking the Kreung LA Holiday Catering Special. We'll confirm and send an invoice within 24 hours."
+  path="/holiday-thanks"
+  noindex
+>
+  <section class="sec s-yellow page-hero">
+    <div class="wrap wrap--narrow">
+      <h1>Got it, thank you!</h1>
+      <p class="lede">We'll confirm your date and send your invoice within 24 hours.</p>
+      <p>Questions? Text <a href={`sms:${business.phone.e164}`}>{business.phone.display}</a> or email <a href={`mailto:${business.email}`}>{business.email}</a>.</p>
+      <div class="btn-row"><a class="btn" href="/holiday-special">Back to the holiday special</a></div>
+    </div>
+  </section>
+</BaseLayout>

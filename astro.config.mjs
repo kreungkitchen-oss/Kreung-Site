@@ -8,6 +8,6 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [
-    sitemap({ filter: (page) => !/\/(styleguide|thanks|rewards-thanks|404)$/.test(page) }),
+    sitemap({ filter: (page) => !/\/(styleguide|thanks|holiday-thanks|rewards-thanks|404)$/.test(page) }),
   ],
 });

@@ -1,0 +1,47 @@
+---
+/**
+ * Homepage promo card for the Holiday Catering Special (under the packages).
+ * Reads src/data/holidaySpecial.ts. Not built after the end date, and hidden in
+ * the browser after the end date (LA time) even before the next rebuild.
+ */
+import { holidaySpecial as hs, holidayActive } from '../data/holidaySpecial';
+import { tone } from '../data/tones';
+---
+{holidayActive() && (
+  <section class="sec sec--tight hpromo-sec" {...tone('cream')} aria-labelledby="hpromo-h" data-hpromo data-end={hs.endDate}>
+    <div class="wrap">
+      <div class="hpromo">
+        <div>
+          <h2 id="hpromo-h" class="hpromo__h">Holiday Catering Special</h2>
+          <p class="hpromo__badge">Feeds 20 for $500</p>
+        </div>
+        <div>
+          <p class="hpromo__line">20 Sampler Plates of lemongrass grilled chicken, lemongrass beef skewer and pork belly with sides. Free delivery within 4 miles of 90232.</p>
+          <p class="hpromo__fine">Limited dates 12/8 to 12/31, including Christmas Eve and New Year's Eve. Plus tax.</p>
+          <a class="hpromo__btn" href={hs.path}>See dates &amp; book</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+<script is:inline>
+  (function () {
+    var s = document.querySelector('[data-hpromo]');
+    if (!s) return;
+    var t = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    if (t > s.getAttribute('data-end')) s.hidden = true;
+  })();
+</script>
+<style>
+  .hpromo-sec { padding-block: clamp(36px, 5vw, 64px); }
+  .hpromo { display: grid; gap: 18px 40px; align-items: center; background: #fdf2db; color: #2b1b3f; border: 3px solid #2b1b3f; border-radius: 14px; padding: clamp(22px, 4vw, 40px); box-shadow: 8px 8px 0 #2b1b3f; }
+  @media (min-width: 900px) { .hpromo { grid-template-columns: 1fr 1.2fr; } }
+  .hpromo__h { --hf: #2b1b3f; --hs: #ff3270; --hsw: 0px; color: #2b1b3f; font-size: clamp(34px, 5vw, 60px); margin: 0 0 16px; }
+  .hpromo__badge { display: inline-block; background: #ffcf2b; color: #2b1b3f; border-radius: 14px; padding: 8px 18px; box-shadow: 5px 5px 0 #4aa3bc; font-weight: 850; font-stretch: 80%; font-size: clamp(22px, 3vw, 30px); text-transform: uppercase; margin: 0; }
+  .hpromo__line { font-size: 18px; font-weight: 600; }
+  .hpromo__fine { font-size: 16px; }
+  .hpromo__btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #ff3270; color: #2b1b3f; border: 2.5px solid #2b1b3f; box-shadow: 4px 4px 0 #2b1b3f; font-weight: 850; font-size: 19px; text-decoration: none; }
+  .hpromo__btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #2b1b3f; }
+  .hpromo__btn:focus-visible { outline: 3px solid #2b1b3f; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .hpromo__btn:hover { transform: none; } }
+</style>

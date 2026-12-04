@@ -30,7 +30,7 @@ On deploy previews these show as yellow striped boxes. They are hidden on the li
 
 | # | What we need | Where it shows | Where to change it |
 |---|---|---|---|
-| 6 | **Holiday special** (offer and end date) | Holiday block on `/holiday-party-catering` | `holidaySpecial` in `src/data/business.ts` (set `active: true`) |
+| 6 | **Holiday special** spots: update as dates book (offer is live) | Banner on every page, `/holiday-special`, box on `/holiday-party-catering` | `src/data/holidaySpecial.ts` (set a date's `spots` to 0 to show Booked) |
 | 7 | **Eater LA article link** | `/press` | `press` in `src/data/business.ts` |
 | 8 | **Press kit** (logo files and high-res photos to download) | `/press` | `src/pages/press.astro` |
 | 9 | **FAQ answers**: deposits and payment, cancellation policy, how far "most of LA County" reaches | Left off `/faq` until confirmed | `src/pages/faq.astro` |
