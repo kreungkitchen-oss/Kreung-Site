@@ -60,8 +60,8 @@ export const businessEntity = () => ({
     })),
     { '@type': 'VideoObject', name: videos.cbs.title, embedUrl: videos.cbs.player, thumbnailUrl: videos.cbs.poster, ...(videos.cbs.uploadDate ? { uploadDate: videos.cbs.uploadDate } : {}), publisher: { '@type': 'Organization', name: videos.cbs.outlet } },
   ],
-  // TODO(Sam): add the Google Business Profile (Maps) link here once you have it.
-  sameAs: [business.instagram.url, business.yelp.url],
+  hasMap: business.google.url,
+  sameAs: [business.instagram.url, business.yelp.url, business.google.url],
   // aggregateRating intentionally omitted: Google and Yelp ratings are separate
   // third-party platforms, and Google's guidelines don't allow self-serving
   // review markup copied from other sites. The ratings are shown as text instead.
