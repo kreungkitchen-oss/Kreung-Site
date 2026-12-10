@@ -52,7 +52,7 @@ The marketing website for Kreung LA (kreungla.com), a Cambodian street BBQ cater
 - Allergy note: some dishes contain fish sauce, oyster sauce (shellfish, gluten), tamari (soy) and sesame oil. Our food contains no dairy or peanuts.
 - Case studies (Sam, Nov 25 2026): Live Nation, repeat client, 4 events in 12 months. Sony Pictures, beef and tofu skewer drop-off for about 50.
 - Clients: SpaceX, Adobe, Live Nation (booked 4 times in 12 months), Amazon, Sony Pictures, DreamWorks, Caltech, Cedars-Sinai, Shamrock Capital, Truist, Rare Beauty, Altruist, Causeway Capital Management, Karney Properties, Layla Bagels. Sam approved showing these client names and logos (Nov 24, 2026; they are already on the current site). Logo files are in public/images/clients/; clients without a logo show as text tiles (`clientTiles` in business.ts).
-- Ratings: 4.9 on Google (45 reviews), 4.9 on Yelp (60 reviews) — as of Nov 2026.
+- Ratings: 4.8 on Google (47 reviews), 4.9 on Yelp (64 reviews) — as of Dec 10, 2026. Updated weekly by a scheduled task (only `ratings` in src/data/business.ts and this line change).
 - Press:
   - CBS News Los Angeles, "Sharing Cambodian cuisine" (aired May 2026): video on our Cloudflare Stream account, ID f7f58326bcbddb0d8599ac0a488bd043 (player https://customer-ugajlzvkncemhxjh.cloudflarestream.com/f7f58326bcbddb0d8599ac0a488bd043/iframe?preload=metadata, poster .../thumbnails/thumbnail.jpg?width=1000)
   - Los Angeles Times, "The best pop-ups in LA": https://www.latimes.com/food/list/best-pop-up-chefs-restaurants-los-angeles
