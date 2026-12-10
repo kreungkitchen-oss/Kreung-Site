@@ -314,8 +314,8 @@ export const caseStudies = [
   {
     client: 'Live Nation',
     headline: 'Repeat client: 4 events in 12 months',
-    text: 'Live Nation has booked Kreung LA 4 times in 12 months.',
-    todo: 'Event types, guest counts, which package, and a quote from the Live Nation team',
+    text: 'Live Nation has booked Kreung LA 4 times in 12 months, ordering for 100+ employees. "Sam makes it easy!" says Audrey B. from their team.',
+    todo: 'Event types and which package',
   },
   {
     client: 'Sony Pictures',
@@ -356,6 +356,14 @@ export const rewards = {
 
 export type Review = { quote: string; author: string; source: string; short?: boolean };
 export const reviews: Record<string, Review> = {
+  // Approved by Sam 2026-12-09 (Google + Yelp review, Dec 9 2026). Gluten-free line left out on purpose:
+  // oyster sauce contains gluten, and nothing is labeled gluten-free until Sam confirms (TODO(Sam)).
+  liveNation: {
+    quote:
+      "Kreung is my all time favorite catering in LA! Working at Live Nation, it can be challenging to order for 100+ employees, but Sam makes it easy! It's great that I can always count on Kreung to provide a wonderfully delicious meal.",
+    author: 'Audrey B.',
+    source: 'Live Nation (Google and Yelp)',
+  },
   repeatClient: {
     quote:
       "The food was an absolute hit. People have been raving that it's some of the best food we've ever had at an event. It was so many people's first time trying Cambodian food, and you definitely have many new fans!",
