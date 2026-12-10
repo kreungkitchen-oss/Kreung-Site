@@ -335,9 +335,9 @@ export const caseStudies = [
 export const showPlaceholders = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.CONTEXT !== 'production';
 
 export const ratings = {
-  google: { value: 4.9, count: 45 },
-  yelp: { value: 4.9, count: 60 },
-  asOf: 'Nov 2026',
+  google: { value: 4.8, count: 47 },
+  yelp: { value: 4.9, count: 64 },
+  asOf: 'Dec 10, 2026',
 } as const;
 
 /** Press links confirmed by Sam (2026-11-24). Cards with a `logo` show in the 2x2 grid next to the CBS video. */
