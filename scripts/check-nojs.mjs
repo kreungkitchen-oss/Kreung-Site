@@ -19,7 +19,7 @@ const MUST = {
   'index.html': ['Cambodian BBQ', '$20', 'Westwood Village Farmers Market', 'kreungkitchen@gmail.com', 'CBS News Los Angeles', 'Sharing Cambodian cuisine', 'Live Nation has booked us', 'How rewards work'],
   'catering.html': ['$20–25', '$35', '$1,000', '$2,000', 'How it works', 'within 24 hours', 'Vegan', 'Sony Pictures', '4 events in 12 months', 'generators', 'Drinks are sold separately'],
   'catering/culver-city.html': ['Culver City', '$1,000', 'catering page'],
-  'catering/santa-monica.html': ['Santa Monica', '$1,000', 'Santa Monica farmers market'],
+  'catering/santa-monica.html': ['Santa Monica', '$1,000', 'Main Street Farmers Market'],
   'catering/playa-vista.html': ['Playa Vista', '12775 Millennium Dr', '$1,000'],
   'catering/westwood.html': ['Westwood', '1036 Broxton Ave', '$1,000'],
   'catering/el-segundo.html': ['El Segundo', '$1,000'],

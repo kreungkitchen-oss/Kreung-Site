@@ -58,8 +58,7 @@ ${packages.map((p) => `- ${p.name}: $${p.price} per person. ${p.proteins}; ${p.s
 ## Weekly markets
 
 ${markets.map((m) => `- ${m.day}: ${m.name}, ${m.address}, ${m.hours}`).join('\n')}
-- We also sell at ${otherMarkets.join(', ')}.
-- ${marketNote}
+${otherMarkets.length ? `- We also sell at ${otherMarkets.join(', ')}.\n` : ''}- ${marketNote}
 
 ## Clients
 
