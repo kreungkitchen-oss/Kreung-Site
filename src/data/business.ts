@@ -123,6 +123,15 @@ export const markets: Market[] = [
   {
     day: 'Sunday',
     dayOfWeek: 'Sunday',
+    name: 'Main Street Farmers Market, Santa Monica',
+    address: '2640 Main St, Santa Monica',
+    hours: '8:30 AM–1:30 PM',
+    opens: '08:30',
+    closes: '13:30',
+  },
+  {
+    day: 'Sunday',
+    dayOfWeek: 'Sunday',
     name: 'Smorgasburg LA at ROW DTLA',
     address: '777 S Alameda St, Los Angeles',
     hours: '10 AM–4 PM',
@@ -134,11 +143,8 @@ export const markets: Market[] = [
 export const marketNote =
   'Schedules can change, so check @kreung_la on Instagram before you head out. We also do evening pop-ups at LA Aleworks in Hawthorne, plus events.';
 
-/**
- * Sam (2026-11-25) says we also sell at a Santa Monica farmers market.
- * TODO(Sam): which market, day, hours and address, so it can join `markets` above.
- */
-export const otherMarkets = ['a Santa Monica farmers market'];
+/** Extra markets not in `markets` above. Santa Monica (Main Street, Sundays) joined `markets` on 2026-12-10. */
+export const otherMarkets: string[] = [];
 
 export const mapsUrl = (m: Market) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${m.name}, ${m.address}`)}`;
