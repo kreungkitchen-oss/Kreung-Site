@@ -282,8 +282,10 @@ export const policies = {
 /**
  * Clients, in display order. Sam approved showing these names and logos
  * (2026-11-24; they're on the current kreungla.com). To swap a text tile for a
- * logo, add an SVG to public/images/clients/ and fill in `logo`, `w` and `h`
- * (the SVG's width and height, or its viewBox size).
+ * logo, add an SVG (or a transparent PNG) to public/images/clients/ and fill in
+ * `logo`, `w` and `h` (the file's width and height, or the SVG's viewBox size).
+ * Rare Beauty, Altruist, Causeway and Layla Bagels logos were taken from each
+ * company's own website (2026-12-10) and saved as transparent PNGs.
  */
 export type Client = { name: string; logo?: string; w?: number; h?: number };
 export const clientTiles: Client[] = [
@@ -297,11 +299,11 @@ export const clientTiles: Client[] = [
   { name: 'Cedars-Sinai', logo: '/images/clients/client-cedars-sinai.svg', w: 99, h: 32 },
   { name: 'Shamrock Capital', logo: '/images/clients/client-shamrock-capital.svg', w: 225, h: 62 },
   { name: 'Truist', logo: '/images/clients/client-truist.svg', w: 250, h: 58 },
-  { name: 'Rare Beauty' },
-  { name: 'Altruist' },
-  { name: 'Causeway Capital Management' },
-  { name: 'Karney Properties' },
-  { name: 'Layla Bagels' },
+  { name: 'Rare Beauty', logo: '/images/clients/client-rare-beauty.png', w: 600, h: 125 },
+  { name: 'Altruist', logo: '/images/clients/client-altruist.png', w: 600, h: 181 },
+  { name: 'Causeway Capital Management', logo: '/images/clients/client-causeway-capital.png', w: 600, h: 266 },
+  { name: 'Karney Properties' }, // TODO(Sam): no logo yet; karneyproperties.com is a parked domain,
+  { name: 'Layla Bagels', logo: '/images/clients/client-layla-bagels.png', w: 600, h: 346 },
 ];
 export const clients = clientTiles.map((c) => c.name);
 export const clientNote = 'Live Nation has booked us 4 times in 12 months.';
