@@ -129,16 +129,22 @@ export const markets: Market[] = [
     opens: '10:00',
     closes: '16:00',
   },
+  {
+    // Sam (2026-12-11): the Main Street market in Santa Monica, on Sundays.
+    // Hours and address from santamonica.gov (checked 2026-12-11).
+    day: 'Sunday',
+    dayOfWeek: 'Sunday',
+    name: 'Main Street Farmers Market, Santa Monica',
+    address: '2640 Main St, Santa Monica',
+    hours: '8:30 AM–1:30 PM',
+    opens: '08:30',
+    closes: '13:30',
+  },
 ];
 
 export const marketNote =
   'Schedules can change, so check @kreung_la on Instagram before you head out. We also do evening pop-ups at LA Aleworks in Hawthorne, plus events.';
 
-/**
- * Sam (2026-11-25) says we also sell at a Santa Monica farmers market.
- * TODO(Sam): which market, day, hours and address, so it can join `markets` above.
- */
-export const otherMarkets = ['a Santa Monica farmers market'];
 
 export const mapsUrl = (m: Market) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${m.name}, ${m.address}`)}`;

@@ -3,7 +3,7 @@
  * Built from src/data/business.ts so it never drifts from the site.
  */
 import type { APIRoute } from 'astro';
-import { business, packages, packagesNote, policies, markets, marketNote, otherMarkets, cateringMenu, clients, clientNote, caseStudies, ratings, rewards, money, press, packagePricesText, SITE_URL, minimumsText } from '../data/business';
+import { business, packages, packagesNote, policies, markets, marketNote, cateringMenu, clients, clientNote, caseStudies, ratings, rewards, money, press, packagePricesText, SITE_URL, minimumsText } from '../data/business';
 import { cities } from '../data/cities';
 
 const u = (p: string) => `${SITE_URL}${p}`;
@@ -58,7 +58,6 @@ ${packages.map((p) => `- ${p.name}: $${p.price} per person. ${p.proteins}; ${p.s
 ## Weekly markets
 
 ${markets.map((m) => `- ${m.day}: ${m.name}, ${m.address}, ${m.hours}`).join('\n')}
-- We also sell at ${otherMarkets.join(', ')}.
 - ${marketNote}
 
 ## Clients
