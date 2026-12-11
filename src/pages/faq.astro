@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { business, policies, money, markets, otherMarkets, marketNote, marketMenuNote, rewards, cateringMenu, links, clientNote, minimumsText, packageListText } from '../data/business';
+import { business, policies, money, markets, marketNote, marketMenuNote, rewards, cateringMenu, links, clientNote, minimumsText, packageListText } from '../data/business';
 import { faqPage } from '../data/schema';
 
 const drinks = cateringMenu.drinks.join(', ').toLowerCase().replace(/^b/, 'B');
@@ -43,7 +43,7 @@ const groups = [
     id: 'markets',
     heading: 'Markets & Ordering',
     faqs: [
-      { q: 'Where can I find you each week?', a: `${markets.map((m) => `${m.day}: ${m.name}, ${m.address}, ${m.hours}`).join('. ')}. We're also at ${otherMarkets.join(', ')}. ${marketNote}` },
+      { q: 'Where can I find you each week?', a: `${markets.map((m) => `${m.day}: ${m.name}, ${m.address}, ${m.hours}`).join('. ')}. ${marketNote}` },
       { q: 'What do you serve at the markets?', a: `The Sampler ($25), Lemongrass Chicken Plate ($16.50), Lemongrass Beef Skewer Plate ($19) and Pork Belly Plate ($16.50). Add a short rib to any plate for $7. ${marketMenuNote} The full menu is on our Find Us page.` },
       // TODO(Sam): add 'Can I order online?' once Square online ordering is turned back on.
       ...(links.order ? [{ q: 'Can I order online?', a: 'Yes. Online ordering is through our Square store.' }] : []),

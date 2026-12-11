@@ -22,7 +22,6 @@ On deploy previews these show as yellow striped boxes. They are hidden on the li
 | C | **Logo files** for Rare Beauty, Altruist, Causeway Capital Management, Karney Properties, Layla Bagels (SVG best, or a large PNG) | Client logo bar (marked [LOGO NEEDED] on previews) | `public/images/clients/` + `clientTiles` |
 | D | **More press outlets** (name, title, link, logo) and the **Eater LA link** | Press section on `/catering` | `press` in `src/data/business.ts` |
 | E | **Street address and ZIP** (optional; city-only is fine for a caterer) | Google schema | `streetAddress`, `postalCode` in `src/data/business.ts` |
-| F | **Santa Monica farmers market**: which market, day, hours, address | `/catering/santa-monica`, llms.txt, could join the markets list | `otherMarkets` / `markets` in `src/data/business.ts` |
 | G | **Gluten-free**: which dishes (if any) are gluten-free | Menu labels | `src/components/MenuHighlights.astro` |
 | H | **Grill footprint** (how much room, outdoor only?) | `/on-site-grill-catering` | that page |
 

@@ -2,7 +2,7 @@
 import { tone } from '../data/tones';
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-horizontal.png';
-import { business, markets, otherMarkets, links, khmer } from '../data/business';
+import { business, markets, links, khmer } from '../data/business';
 import { cities } from '../data/cities';
 const catering = [
   ['/catering', 'Plan an event'],
@@ -49,7 +49,6 @@ const guides = [
       <h2 class="fh">Weekly markets</h2>
       <ul class="fmk">
         {markets.map((m) => (<li><b>{m.day}, {m.hours}</b><br />{m.name}<br /><span class="dim">{m.address}</span></li>))}
-        {otherMarkets.map((o) => (<li><b>Also</b><br />{o.charAt(0).toUpperCase() + o.slice(1)}<br /><span class="dim">Check Instagram for the day</span></li>))}
       </ul>
     </div>
     <nav aria-label="Catering">
